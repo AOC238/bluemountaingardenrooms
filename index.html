@@ -319,13 +319,14 @@ footer img{width:132px}footer a{display:block;padding:5px 0;overflow-wrap:anywhe
    <label>Town or area<input id="q-area" autocomplete="address-level2"></label>
    <label>Made a design? Paste it here<small>You can also send it from inside the designer. Press Get my free quote there and it comes with your request.</small><textarea id="q-design"></textarea></label>
    <label class="tick"><input type="checkbox" id="q-news"><span id="q-newst">Send me ideas, new projects and offers from Blue Mountain by email and text. I can stop at any time.</span></label>
-   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="q-company" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="q-x2" tabindex="-1" autocomplete="off" readonly aria-label="Leave empty"></div>
    <button class="btn q" id="send">Get my free quote</button><p style="margin-top:12px;font-size:15px;color:var(--soft)">No charge and no obligation. We’ll ring or email you about your quote. <a href="https://www.bluemountaingardenrooms.ie/privacy-policy">Privacy policy</a></p></div>
  </form>
- <div id="done" hidden><h2 id="doneT" tabindex="-1">Your request is ready. Send it to us now</h2><p id="sent" hidden>We’ll ring you to talk it through. If you’d rather not wait, ring <a href="tel:0863644077" style="font-weight:600">086 364 4077</a>.</p><div id="unsent"><pre id="msg"></pre><div class="two"><a class="btn q" id="mail" href="#">Email it to us</a><button class="btn ghost" id="copy" type="button">Copy the text</button></div><p style="margin-top:14px">Or ring <a href="tel:0863644077" style="font-weight:600">086 364 4077</a> and we’ll take it over the phone.</p></div>
-  <h3 style="margin:26px 0 12px;padding-top:22px;border-top:1px solid var(--line)">While you’re here</h3><div class="two"><a class="btn ghost" href="designer/">Design my room</a><a class="btn ghost" href="#film" data-play>Watch the film</a></div></div>
+ <div id="done" hidden><h2 id="doneT" tabindex="-1">Your request is ready. Send it to us now</h2><p id="sent" hidden>We’ll ring you to talk it through. If you’d rather not wait, ring <a href="tel:0863644077" style="font-weight:600;white-space:nowrap">086 364 4077</a>.</p><div data-film id="sentF" hidden></div><div id="unsent"><pre id="msg"></pre><div class="two"><a class="btn q" id="mail" href="#">Email it to us</a><button class="btn ghost" id="copy" type="button">Copy the text</button></div><p style="margin-top:14px">Or ring <a href="tel:0863644077" style="font-weight:600">086 364 4077</a> and we’ll take it over the phone.</p></div>
+  <div id="more"><h3 style="margin:26px 0 12px;padding-top:22px;border-top:1px solid var(--line)">While you’re here</h3><div class="two"><a class="btn ghost" href="designer/">Design my room</a><a class="btn ghost" href="#film" data-play>Watch the film</a></div></div></div>
 </div></dialog>
 
+<script src="film.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -369,13 +370,13 @@ for(const k of['use','when'])$('o-'+k).addEventListener('click',e=>{if(e.target.
 for(const k of['use','when'])$('o-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(k==='use'?1:3)}});
 $('qf').addEventListener('submit',async e=>{e.preventDefault();if(at<3)return;for(const i of['q-name','q-phone','q-email'])if(!$(i).reportValidity())return;
  const v=i=>$(i).value.trim(),m=["I'd like a free quote for a garden room.",'\n',got('use')&&'Use: '+got('use'),got('size')&&'Size: '+got('size'),got('wood')&&'Timber: '+got('wood'),got('when')&&'When: '+got('when'),'Name: '+v('q-name'),'Phone: '+v('q-phone'),'Email: '+v('q-email'),v('q-area')&&'Area: '+v('q-area'),'News and offers by email and text: '+($('q-news').checked?'yes':'no'),v('q-design')&&'\nMy design:\n'+v('q-design')].filter(Boolean).join('\n').replace(/\n{3,}/g,'\n\n');
- if(LEADS){const b=$('send'),news=$('q-news').checked;b.disabled=true;b.textContent='Sending';try{const x=await fetch(LEADS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'website',name:v('q-name'),phone:v('q-phone'),email:v('q-email'),area:v('q-area'),use:got('use'),size:got('size'),timber:got('wood'),timing:got('when'),design:v('q-design'),news,news_text:news?$('q-newst').textContent:'',company:v('q-company')}),signal:AbortSignal.timeout(30000)});if(!x.ok||!(await x.json()).ok)throw 0;$('sent').hidden=false;$('unsent').hidden=true;$('doneT').textContent='Thanks, we have your request';$('qf').reset();go(4);return}catch{}finally{b.disabled=false;b.textContent='Get my free quote'}}
- $('sent').hidden=true;$('unsent').hidden=false;$('doneT').textContent='Your request is ready. Send it to us now';
+ if(LEADS){const b=$('send'),news=$('q-news').checked;b.disabled=true;b.textContent='Sending';try{const x=await fetch(LEADS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'website',name:v('q-name'),phone:v('q-phone'),email:v('q-email'),area:v('q-area'),use:got('use'),size:got('size'),timber:got('wood'),timing:got('when'),design:v('q-design'),news,news_text:news?$('q-newst').textContent:'',company:v('q-x2')}),signal:AbortSignal.timeout(30000)});if(!x.ok||!(await x.json()).ok)throw 0;$('sent').hidden=$('sentF').hidden=false;$('more').hidden=true;$('unsent').hidden=true;$('doneT').textContent='Thanks, we have your request';$('qf').reset();go(4);$('back').hidden=true;return}catch{}finally{b.disabled=false;b.textContent='Get my free quote'}}
+ $('sent').hidden=$('sentF').hidden=true;$('more').hidden=false;$('unsent').hidden=false;$('doneT').textContent='Your request is ready. Send it to us now';
  $('msg').textContent=m;$('mail').href=`mailto:bluemountaingardenrooms123@gmail.com?subject=${encodeURIComponent('Free garden room quote')}&body=${encodeURIComponent(m)}`;go(4)});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text above to copy'}};
 
-// The film. Put the finished file beside this page and name it here.
-const FILM='';
+// The sales film is named in film.js.
+const FILM=window.BM_FILM;
 const V=$('vsl');if(FILM)V.src=FILM;
 const play=()=>{$('after').hidden=true;$('start').hidden=true;if(!FILM){$('afterT').textContent='The film is nearly ready. You can start here';$('again').textContent='Close';$('after').hidden=false;return}$('still').hidden=true;V.hidden=false;V.controls=true;V.play().catch(()=>{})};
 $('start').onclick=play;V.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();$('after').hidden=false});

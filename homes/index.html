@@ -107,12 +107,12 @@ select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);bo
 <label class="l">Phone<input id="q-phone" type="tel" autocomplete="tel" required maxlength="40"></label>
 <label class="l">Email<input id="q-email" type="email" autocomplete="email" required maxlength="200"></label>
 <label class="l">Town or area<input id="q-area" autocomplete="address-level2" maxlength="120"></label>
-<div id="hp" aria-hidden="true"><input id="q-company" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+<div id="hp" aria-hidden="true"><input id="q-x2" tabindex="-1" autocomplete="off" readonly aria-label="Leave empty"></div>
 <label class="tick"><input type="checkbox" id="q-news"><span id="q-newst">Send me ideas, new projects and offers from Blue Mountain by email and text. I can stop at any time.</span></label>
 <label class="tick" id="ask-ol" hidden><input type="checkbox" id="ask-own" checked><span>Show the home in my own garden photo. Untick to send it in our sample garden instead.</span></label>
 <button class="b q" id="ask-go">Get my free quote</button><small>No charge and no obligation. We’ll ring or email you about your quote. <span id="ask-n"></span> <a href="https://www.bluemountaingardenrooms.ie/privacy-policy">Privacy policy</a></small></form>
 <div id="ask-s" hidden><pre id="ask-m"></pre><div class="two"><a class="b q" id="ask-e" href="#" style="text-decoration:none">Email it to us</a><button class="b" id="ask-c" type="button">Copy the text</button></div><div id="ask-pw" hidden style="margin-top:18px"><p style="font-size:15px;margin-bottom:10px">Pictures aren’t added to the email by themselves. Save them here, then attach them.</p><button class="b" id="ask-p" type="button" style="width:100%">Save or share pictures and plan</button></div><small style="font-size:15px">Or ring <a href="tel:0863644077">086 364 4077</a> and we’ll take it over the phone.</small></div>
-<div id="ask-d" hidden><p>We’ll ring you to talk it through, then arrange a visit to confirm your price. If you’d rather not wait, ring <a href="tel:0863644077">086 364 4077</a>.</p></div>
+<div id="ask-d" hidden><p>We’ll ring you to talk it through, then arrange a visit to confirm your price. If you’d rather not wait, ring <a href="tel:0863644077">086 364 4077</a>.</p><div data-film></div></div>
 </div></dialog>
 <style>
 #shr{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:12px;width:min(520px,calc(100vw - 28px));max-height:94svh;overflow:auto}#shr::backdrop{background:#081219d9}#shr .p{padding:clamp(18px,3vw,28px)}
@@ -122,5 +122,6 @@ select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);bo
 <dialog id="shr" aria-labelledby="shr-t"><div class="p"><div class="h"><h2 id="shr-t" tabindex="-1">Your pictures and plan</h2><button class="b sq" id="shr-x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
 <img id="shr-i" alt="Your modular home outside, inside and as a floor plan">
 <div class="a"><button class="b wa" id="shr-w" type="button">Share on WhatsApp</button><button class="b" id="shr-s" type="button">Save picture</button><button class="b q" id="shr-q" type="button">Get my free quote</button></div><p id="shr-m" role="status"></p></div></dialog>
-<script type="module" src="app.js?v=2"></script>
+<script src="../film.js?v=1"></script>
+<script type="module" src="app.js?v=3"></script>
 </body></html>
