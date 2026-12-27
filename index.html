@@ -101,7 +101,7 @@ a{color:inherit}
  <div class="t"><h2>Design your own garden room</h2><div><p>This is our free room designer. Change the size, timber, glass and floor, then see it in a photo of your own garden.</p><a class="btn " href="designer/">Design my room</a></div></div>
  <div class="views" id="views"><button type="button" data-v="cedar" aria-pressed="true">Red cedar</button><button type="button" data-v="black" aria-pressed="false">Black timber</button><button type="button" data-v="inside" aria-pressed="false">Inside</button></div>
  <div class="show"><a class="pic" href="designer/" aria-label="Open the room designer"><picture><source id="shotP" media="(max-width:820px)" srcset="img/des-cedar-phone.jpg"><img id="shotW" src="img/des-cedar-wide.jpg" width="1280" height="800" alt="The room designer: a cedar room in a garden beside choices of cladding, frames and steps"></picture></a></div>
- <ol><li><h3>Shape it</h3><p>Any size from 12 to 25 m², in cedar or black timber.</p></li><li><h3>Step inside</h3><p>Try floors, walls and furniture from the inside.</p></li><li><h3>Place it</h3><p>Upload a photo and see it in your garden.</p></li></ol>
+ <ol><li><h3>Shape it</h3><p>Any size from 12 to 30 m², in cedar or black timber.</p></li><li><h3>Step inside</h3><p>Try floors, walls and furniture from the inside.</p></li><li><h3>Place it</h3><p>Upload a photo and see it in your garden.</p></li></ol>
  <div class="have"><p>Like what you’ve made? Press the quote button in the designer and we’ll price it.</p><a class="btn q" href="#quote" data-quote>Get my free quote</a></div>
 </section>
 
@@ -351,7 +351,7 @@ $('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 D.addEventListener('click',e=>{if(e.target===D||e.target.closest('button'))D.close()});
 
 // quote, in four steps
-const O={use:['Home office','Studio','Gym','Games room','Garden sitting room','Something else'],size:['12 to 16 m²','20 m²','25 m²','Not sure yet'],wood:['Red cedar','Black timber','Not sure yet'],when:['As soon as possible','In the next six months','Later than that','Just looking for now']};
+const O={use:['Home office','Studio','Gym','Games room','Garden sitting room','Something else'],size:['12 to 16 m²','20 m²','25 m²','30 m²','Garden home, 32 to 45 m²','Not sure yet'],wood:['Red cedar','Black timber','Not sure yet'],when:['As soon as possible','In the next six months','Later than that','Just looking for now']};
 for(const k in O)$('o-'+k).innerHTML=O[k].map((v,i)=>`<label><input type="radio" name="q-${k}" id="q-${k}-${i}" value="${v}">${v}</label>`).join('');
 document.querySelectorAll('[data-uses]').forEach(e=>e.innerHTML=O.use.map(v=>`<button type="button" data-quote data-use="${v}">${v}</button>`).join(''));
 // Leads service address. Empty: the customer emails or copies the request.
