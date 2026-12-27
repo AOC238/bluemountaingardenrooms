@@ -324,14 +324,20 @@ async function sheet(mine=true,q0=.92){for(let i=0;i<150&&!(ready&&W3&&$('load')
 
 /* makes the sheet, then offers it: WhatsApp needs a fresh tap, so making and sharing are two steps */
 let made=null;const SH=$('shr'),shm=t=>{$('shr-m').textContent=t};
-async function picture(b){const was=b.textContent;b.disabled=true;b.textContent='Making it…';await new Promise(r=>setTimeout(r,60));try{made=await sheet();const u=$('shr-i').src;if(u)URL.revokeObjectURL(u);$('shr-i').src=URL.createObjectURL(made);shm('');SH.showModal();$('shr-t').focus({preventScroll:true})}catch(e){console.error(e);say('The picture could not be made. Please try again.')}finally{b.disabled=false;b.textContent=was;dirty=true}}
+async function picture(b){const was=b.textContent;b.disabled=true;b.textContent='Making it…';await new Promise(r=>setTimeout(r,60));try{made=await sheet();const u=$('shr-i').src;if(u)URL.revokeObjectURL(u);$('shr-i').src=URL.createObjectURL(made);shm('');$('shr-n').hidden=true;$('shr-a').hidden=false;SH.showModal();$('shr-t').focus({preventScroll:true})}catch(e){console.error(e);say('The picture could not be made. Please try again.')}finally{b.disabled=false;b.textContent=was;dirty=true}}
 $('shr-x').onclick=()=>SH.close();SH.addEventListener('click',e=>{if(e.target==SH)SH.close()});
 $('shr-q').onclick=()=>{SH.close();if(!Q.open)openQuote()};
 $('shr-s').onclick=async()=>{try{await saveFile(made);shm('Picture saved.')}catch(e){shm('The picture could not be saved. Press and hold it to save it instead.')}};
-$('shr-w').onclick=async()=>{const f=new File([made],'my-modular-home.jpg',{type:'image/jpeg'});
- if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
- open('https://wa.me/?text='+encodeURIComponent(`This is the modular home I designed with Blue Mountain: ${m1(S.w)} × ${m1(S.d)} m, ${S.clad=='black'?'black timber':'red cedar'}.`),'_blank','noopener');
- try{await saveFile(made);shm('Picture saved. In WhatsApp, pick who to send it to, then attach it.')}catch(e){shm('Save the picture first, then attach it in WhatsApp.')}};
+/* phones hand WhatsApp the picture itself. On a computer a web page can only pass WhatsApp words, so the picture is copied, ready to paste */
+const png=b=>createImageBitmap(b).then(m=>{const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/png'))});
+$('shr-w').onclick=async()=>{const f=new File([made],'my-modular-home.jpg',{type:'image/jpeg'}),touch=matchMedia('(pointer:coarse)').matches;
+ if(touch&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
+ const b=$('shr-w');b.disabled=true;b.textContent='Copying…';let ok=true;try{await navigator.clipboard.write([new ClipboardItem({'image/png':png(made)})])}catch(e){ok=false;try{await saveFile(made)}catch(e){}}b.disabled=false;b.textContent='Share on WhatsApp';shm('');
+ $('shr-nt').textContent=ok?'Picture copied. Now paste it in WhatsApp':'Picture saved. Now add it in WhatsApp';
+ $('shr-n2').innerHTML=!ok?'Press <b>+</b> beside the message box and choose the picture from your downloads.':touch?'Press and hold the message box, then choose <b>Paste</b>.':`Click the message box and press <kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl'}</kbd> <kbd>V</kbd>. Your picture appears.`;
+ $('shr-go').href='https://wa.me/?text='+encodeURIComponent(`This is the modular home I designed with Blue Mountain: ${m1(S.w)} × ${m1(S.d)} m, ${S.clad=='black'?'black timber':'red cedar'}.`);
+ $('shr-n').hidden=false;$('shr-a').hidden=true;$('shr-go').focus({preventScroll:true});$('shr-n').scrollIntoView({block:'nearest'})};
+$('shr-b').onclick=()=>{$('shr-n').hidden=true;$('shr-a').hidden=false;$('shr-w').focus()};
 const saveFile=async b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='my-modular-home.jpg';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),20000)};
 if(HAS){$('png').hidden=$('ask-pw').hidden=false;$('png').onclick=()=>picture($('png'));$('ask-p').onclick=()=>picture($('ask-p'))}
 /* ---------- quote ---------- */

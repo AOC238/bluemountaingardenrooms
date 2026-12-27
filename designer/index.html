@@ -124,11 +124,12 @@ select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);bo
 <style>
 #shr{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:12px;width:min(520px,calc(100vw - 28px));max-height:94svh;overflow:auto}#shr::backdrop{background:#081219d9}#shr .p{padding:clamp(18px,3vw,28px)}
 #shr .h{display:flex;justify-content:space-between;gap:14px;align-items:start;margin-bottom:14px}#shr h2{font-size:clamp(24px,4vw,30px)}#shr h2:focus{outline:none}
-#shr img{display:block;width:auto;max-width:100%;max-height:50svh;margin:0 auto 16px;border:1px solid var(--line)}#shr .a{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shr .a .b{min-height:52px;white-space:normal}#shr .wa{background:#0b6b3a;border-color:#0b6b3a;color:#fff}#shr .wa:hover{background:#095a31}#shr .q{grid-column:1/-1}#shr p{font-size:15px;color:var(--soft);margin-top:12px;min-height:1.5em}
+#shr img{display:block;width:auto;max-width:100%;max-height:50svh;margin:0 auto 16px;border:1px solid var(--line)}#shr .a{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shr .a .b{min-height:52px;white-space:normal}#shr .wa{background:#0b6b3a;border-color:#0b6b3a;color:#fff}#shr .wa:hover{background:#095a31}#shr .q{grid-column:1/-1}#shr [hidden]{display:none}#shr-n h3{font-family:var(--hd);font-size:22px;line-height:1.2}#shr-n ol{margin:10px 0 18px;padding-left:1.3em;font-size:17px;display:grid;gap:7px}#shr-n kbd{font:600 15px/1 inherit;font-family:inherit;border:1px solid var(--soft);border-radius:5px;padding:2px 7px}#shr a.wa{text-decoration:none}#shr p{font-size:15px;color:var(--soft);margin-top:12px;min-height:1.5em}
 </style>
 <dialog id="shr" aria-labelledby="shr-t"><div class="p"><div class="h"><h2 id="shr-t" tabindex="-1">Your pictures and plan</h2><button class="b sq" id="shr-x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
 <img id="shr-i" alt="Your garden room outside, inside and as a floor plan">
-<div class="a"><button class="b wa" id="shr-w" type="button">Share on WhatsApp</button><button class="b" id="shr-s" type="button">Save picture</button><button class="b q" id="shr-q" type="button">Get my free quote</button></div><p id="shr-m" role="status"></p></div></dialog>
+<div id="shr-n" hidden><h3 id="shr-nt" role="status"></h3><ol><li>Open WhatsApp and pick who to send it to.</li><li id="shr-n2"></li><li>Press send.</li></ol><div class="a"><a class="b wa" id="shr-go" href="https://wa.me/" target="_blank" rel="noopener">Open WhatsApp</a><button class="b" id="shr-b" type="button">Back</button></div></div>
+<div class="a" id="shr-a"><button class="b wa" id="shr-w" type="button">Share on WhatsApp</button><button class="b" id="shr-s" type="button">Save picture</button><button class="b q" id="shr-q" type="button">Get my free quote</button></div><p id="shr-m" role="status"></p></div></dialog>
 <script src="../film.js?v=1"></script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body></html>
