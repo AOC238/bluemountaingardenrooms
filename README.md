@@ -20,5 +20,5 @@ Then open http://localhost:8000
 ## Things to fill in
 
 - **Sales film:** put the file in `video/`, then set `FILM` near the end of `index.html`, for example `const FILM='video/sales-film.mp4';`. Until then the film button says the film is nearly ready.
-- **Quote requests:** `LEADS` in `index.html`, `designer/app.js` and `homes/app.js` is the address that receives requests and emails them to Blue Mountain. While it is empty, customers email, copy or ring in their request. Never put passwords or secret keys in these files, because anyone can read them.
+- **Quote requests:** these are emailed to Blue Mountain by a Google Apps Script in its own Gmail account. `LEADS` in `index.html`, `designer/app.js` and `homes/app.js` is that script's address. If the script can't be reached, customers are offered email, copy or ring instead. Never put passwords or secret keys in these files, because anyone can read them.
 - **Old pages:** the privacy policy and tiny homes links go to the current bluemountaingardenrooms.ie. Move those pages across before this site replaces it.
