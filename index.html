@@ -122,13 +122,18 @@ a{color:inherit}
 
 <style>
 .plan{background:#E4EDF3}
-.plan .wrap{padding-block:clamp(60px,7vw,108px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px clamp(36px,6vw,100px);align-items:center}
-.plan h2{font-size:clamp(38px,5.4vw,76px)}.plan .a p{font-size:19px;margin:22px 0 28px}
-.plan ul{list-style:none}.plan li{padding:15px 0;border-top:1px solid #B4C4CF}.plan li:last-child{border-bottom:1px solid #B4C4CF}
-@media(max-width:820px){.plan .wrap{grid-template-columns:1fr}}
+.plan .wrap{padding-block:clamp(60px,7vw,108px)}
+.plan h2{font-size:clamp(36px,4.8vw,66px);max-width:15em}.plan .lead{font-size:19px;margin-top:22px}
+.plan .kinds{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(36px,6vw,100px);margin:clamp(36px,4vw,56px) 0 30px}
+.plan h3{font-size:clamp(25px,2.4vw,32px);font-weight:500;letter-spacing:-.025em}.plan h3+p{color:var(--soft);margin:6px 0 20px}
+.plan ul{list-style:none}.plan li{padding:14px 0;border-top:1px solid #B4C4CF}.plan li:last-child{border-bottom:1px solid #B4C4CF}
+.plan .fine{font-size:15px;color:var(--soft);margin-bottom:28px;max-width:75ch}
+@media(max-width:820px){.plan .kinds{grid-template-columns:1fr}}
 </style>
-<section class="plan" id="planning"><div class="wrap"><div class="a"><h2>Up to 30 m² without planning permission</h2><p>The rules changed on 27 July 2026. Every room in our designer comes in under the new limit, so if your garden meets the conditions you can skip the planning application.</p><a class="btn q" href="#quote" data-quote>Get my free quote</a></div>
- <div><h3 style="margin-bottom:14px">The main conditions</h3><ul><li>All your sheds and garden rooms add up to 30 m² or less</li><li>It sits behind the front of the house</li><li>At least 25 m² of private garden is left open</li><li>A flat roof is no higher than 3 metres</li><li>It isn’t lived or slept in</li></ul><p style="margin-top:14px;font-size:15px;color:var(--soft)">This is a summary. We’ll go through it with you, and your council can confirm.</p></div></div></section>
+<section class="plan" id="planning"><div class="wrap"><h2>Garden rooms to 30 m² and garden homes to 45 m² without planning permission</h2><p class="lead">The rules changed on 27 July 2026. If your garden meets the conditions, you can skip the planning application. Every room in our designer comes in under the garden room limit.</p>
+ <div class="kinds"><div><h3>Garden room, up to 30 m²</h3><p>An office, studio, gym or games room.</p><ul><li>All your sheds and garden rooms add up to 30 m² or less</li><li>It sits behind the front of the house</li><li>At least 25 m² of private garden is left open</li><li>A flat roof is no higher than 3 metres</li><li>It isn’t lived or slept in</li></ul></div>
+ <div><h3>Garden home, 32 to 45 m²</h3><p>A small home you can live and sleep in.</p><ul><li>It’s 32 m² or more, and no more than 45 m² with your sheds and garden rooms counted in</li><li>It’s in the back garden of the home you own and live in</li><li>It’s used along with the main house, and isn’t sold separately or let short term</li><li>It shares the main house’s water, waste and power connections</li><li>A flat roof is no higher than 3 metres, it’s at least 0.6 metres from the boundary, and 25 m² of private garden is left open</li><li>It meets building regulations, including fire safety</li><li>You notify the council at least 14 days before work starts, and it’s finished by the end of 2030</li></ul></div></div>
+ <p class="fine">This is a summary and other conditions apply. We’ll go through it with you, and your council can confirm. <a href="https://www.irishstatutebook.ie/eli/2026/si/340/made/en/print">Read the official garden home rules</a>.</p><a class="btn q" href="#quote" data-quote>Get my free quote</a></div></section>
 
 <style>
 .built{padding-block:clamp(72px,9vw,136px)}
@@ -245,7 +250,7 @@ dialog{border:0;padding:0;margin:auto;background:none;max-width:96vw;color:#fff}
 @media(max-width:820px){.faq{grid-template-columns:1fr}}
 </style>
 <section class="faq wrap" id="questions"><div><h2>Good questions</h2><p style="margin:18px 0 22px">Can’t see yours? Ring <a href="tel:0863644077" style="font-weight:600;white-space:nowrap">086 364 4077</a> or ask when we call about your quote.</p><a class="btn q" href="#quote" data-quote>Get my free quote</a></div><div>
- <details open><summary>Do I need planning permission?</summary><p>Usually not for a garden room up to 30 m², if it meets the conditions. <a href="#planning">See the main ones</a>. We’ll go through your property with you before you commit to anything.</p></details>
+ <details open><summary>Do I need planning permission?</summary><p>Usually not for a garden room up to 30 m², or a garden home you can live in from 32 to 45 m², if it meets the conditions. <a href="#planning">See the main ones</a>. We’ll go through your property with you before you commit to anything.</p></details>
  <details><summary>Will you be pouring concrete?</summary><p>No. The room sits on galvanised steel piles, which barely disturb the ground and can be removed and reused.</p></details>
  <details><summary>How long will the timber last?</summary><p>Our cedar cladding is expected to last up to 40 years.</p></details>
  <details><summary>How much does a garden room cost?</summary><p>Finished rooms start at €25,250 including VAT. Yours depends on the size, the ground and the finish, so we price each one individually. The quote is free.</p></details>
@@ -253,7 +258,7 @@ dialog{border:0;padding:0;margin:auto;background:none;max-width:96vw;color:#fff}
  <details><summary>Can I see what it would look like first?</summary><p>Yes. <a href="designer/">Open the room designer</a>, build your room and place it in a photo of your own garden.</p></details>
  <details><summary>Can I have a planted roof?</summary><p>Yes. A living roof like the one at the top of this page is an optional extra.</p></details>
  <details><summary>Where do you work?</summary><p>Cork city and county, including Douglas, Ballincollig, Carrigaline, Kinsale, Midleton, Clonakilty and Bantry, and the wider Munster region.</p></details>
- <details><summary>Do you build anything bigger?</summary><p>Yes. We also make home extensions, tiny homes and modular homes.</p></details></div></section>
+ <details><summary>Do you build anything bigger?</summary><p>Yes. We also make home extensions, tiny homes and modular homes. A garden home of 32 to 45 m² can be exempt from planning permission too. <a href="#planning">See the conditions</a>.</p></details></div></section>
 
 <style>
 .quote{position:relative;background:var(--blue);color:#fff}
