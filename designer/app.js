@@ -17,6 +17,10 @@ const norm=s=>{s={...DEF,...s};if(!CLAD[s.clad])s.clad='cedar';s.dir=s.clad=='bl
 
 let S={...DEF},past=[],P={h:.42,x:0,z:-9,r:35,k:100,lens:69,eye:1.6,sun:40},view='garden',outer='garden',night=false,tab=0,photo=null,photoN=null,cam={y:.62,zoom:1},look={y:0,p:-.06,in:1};
 try{const s=JSON.parse(localStorage.getItem('gr-now'));if(s)S=norm(s)}catch(e){}
+/* a shared link carries the design in its address. Only known choices are accepted */
+let shared=false;
+(()=>{const q=new URLSearchParams(location.search);if(!q.has('d2'))return;const one={lay:LAY,clad:CLAD,frame:FRAME,deck:DECK,wall:WALL,acc:ACC,floor:FLOOR,use:USE,door:{slide:1,fold:1},roof:{dark:1,sedum:1}},num={w:[3,8],d:[3,5],gw:[2.2,6],steps:[1,2]},s={};for(const [k,v]of q){if(!Object.hasOwn(DEF,k))continue;if(one[k]){if(Object.hasOwn(one[k],v))s[k]=v}else if(num[k]){if(isFinite(+v)&&v)s[k]=Math.min(num[k][1],Math.max(num[k][0],+v))}else if(typeof DEF[k]=='boolean')s[k]=v=='1'}
+ S=norm(s);S.d=Math.max(3,Math.min(S.d,Math.floor(300/S.w)/10));shared=true;history.replaceState(null,'',location.pathname)})();
 const store=()=>{try{localStorage.setItem('gr-now',JSON.stringify(S))}catch(e){}};
 function say(t,act,fn){const m=$('msg');m.textContent=t;if(act){const b=document.createElement(typeof fn=='string'?'a':'button');b.textContent=act;if(typeof fn=='string')b.href=fn;else b.onclick=()=>{m.textContent='';fn()};m.append(b);if(typeof fn=='string')b.onclick=()=>m.textContent=''}clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',5500)}
 const m1=n=>(+n).toFixed(1),area=()=>S.w*S.d,FH=()=>S.steps*.18;
@@ -259,14 +263,17 @@ async function sheet(mine=true,q0=.92){for(let i=0;i<150&&!(ready&&$('load').hid
  const W=2000,M=80,IW=W-2*M,OH=1150,hw=900,hh=760,c=document.createElement('canvas');c.width=W;c.height=2640;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
  const hd=(s,z)=>g.font=`600 ${z}px "Barlow Semi Condensed",Barlow,Arial,sans-serif`,tx=(t,x,y,z=32,f='#14242f',b=400)=>{g.font=`${b} ${z}px Barlow,Arial,sans-serif`;g.fillStyle=f;g.fillText(t,x,y)};
  const t=document.createElement('canvas');t.width=logo.width;t.height=logo.height;const q=t.getContext('2d');q.drawImage(logo,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#226a9f';q.fillRect(0,0,t.width,t.height);const lw=230,lh=lw*t.height/t.width;g.drawImage(t,W-M-lw,56,lw,lh);
+ const lb=t,lwh=document.createElement('canvas');lwh.width=t.width;lwh.height=t.height;{const q=lwh.getContext('2d');q.drawImage(t,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#fff';q.fillRect(0,0,t.width,t.height)}
+ /* the logo in the corner of every picture */
+ const mark=(x,y,w,h,z,on)=>{const a=z*t.height/t.width,p=z*.16;g.save();if(!on){g.shadowColor='rgba(6,16,24,.75)';g.shadowBlur=z*.09}for(let i=on?1:3;i--;)g.drawImage(on?lb:lwh,on?x+p:x+w-z-p,on?y+p:y+h-a-p,z,a);g.restore()};
  hd(0,92);g.fillStyle='#14242f';g.fillText('Your garden room',M,136);tx(`${m1(S.w)} × ${m1(S.d)} m, ${m1(area())} m², ${S.clad=='black'?'black timber':'red cedar'}`,M,194,42,'#4a5c68');
  let y=250;if(own){const k=Math.min(1,2400/photo.width),s=snap('photo',Math.round(photo.width*k),Math.round(photo.height*k)),b=s.box||[0,0,s.width,s.height];g.drawImage(s,...b,M,y,IW,OH)}else g.drawImage(snap('garden',IW,OH),M,y);
- y+=OH+26;tx(own?'Outside, in your own garden':'Outside, in a garden',M,y+30,34,'#14242f',600);y+=84;
- g.drawImage(snap('inside',hw,hh),M,y);const px=W-M-hw;g.drawImage(snap('plan',hw,hh),px,y);g.strokeStyle='#d3dadf';g.lineWidth=2;g.strokeRect(px+1,y+1,hw-2,hh-2);
+ mark(M,y,IW,OH,210);y+=OH+26;tx(own?'Outside, in your own garden':'Outside, in a garden',M,y+30,34,'#14242f',600);y+=84;
+ g.drawImage(snap('inside',hw,hh),M,y);const px=W-M-hw;g.drawImage(snap('plan',hw,hh),px,y);g.strokeStyle='#d3dadf';g.lineWidth=2;g.strokeRect(px+1,y+1,hw-2,hh-2);mark(M,y,hw,hh,130);mark(px,y,hw,hh,110,1);
  y+=hh+26;tx('Inside, from a top corner',M,y+30,34,'#14242f',600);tx('Floor plan, outside sizes',px,y+30,34,'#14242f',600);
  y+=84;g.fillStyle='#0f212d';g.fillRect(0,y,W,c.height-y);const f=Object.fromEntries(facts());
  [[['Glazing',f.Glazing],['Extra windows',f['Extra windows']],['Steps',f.Steps]],[['Walls',f.Walls],['Floor',f.Floor],['Roof',f.Roof]]].forEach((l,i)=>l.forEach(([a,b],j)=>{const x=i?M+640:M;tx(a,x,y+76+j*54,30,'#a9bccb');tx(b,x+(i?110:225),y+76+j*54,30,'#fff',600)}));
- hd(0,58);g.fillStyle='#fff';g.textAlign='right';g.fillText('Get your free quote',W-M,y+92);tx('086 364 4077',W-M,y+152,50,'#45d0ff',600);tx('Computer illustration',W-M,y+200,26,'#a9bccb');g.textAlign='left';
+ hd(0,58);g.fillStyle='#fff';g.textAlign='right';g.fillText('Get your free quote',W-M,y+80);tx('086 364 4077',W-M,y+136,50,'#45d0ff',600);tx('bluemountaingardenrooms.ie',W-M,y+182,34,'#fff',600);tx('Computer illustration',W-M,y+224,26,'#a9bccb');g.textAlign='left';
  draw();return new Promise(r=>c.toBlob(r,'image/jpeg',q0))}
 /* makes the sheet, then offers it: WhatsApp needs a fresh tap, so making and sharing are two steps */
 let made=null;const SH=$('shr'),shm=t=>{$('shr-m').textContent=t};
@@ -274,16 +281,17 @@ async function picture(b){const was=b.textContent;b.disabled=true;b.textContent=
 $('shr-x').onclick=()=>SH.close();SH.addEventListener('click',e=>{if(e.target==SH)SH.close()});
 $('shr-q').onclick=()=>{SH.close();if(!Q.open)openQuote()};
 $('shr-s').onclick=async()=>{try{await saveFile(made);shm('Picture saved.')}catch(e){shm('The picture could not be saved. Press and hold it to save it instead.')}};
-/* phones hand WhatsApp the picture itself. On a computer a web page can only pass WhatsApp words, so the picture is copied, ready to paste */
+/* The message carries a link that opens this design, and WhatsApp shows that link's picture by itself (the pages in s/).
+   Phones also hand over the full sheet. WhatsApp on iPhone can drop a picture that comes with words, so there it goes alone */
+const link=()=>{const q=new URLSearchParams({d2:1});for(const k in DEF)if(k!='man'&&k!='dir'&&S[k]!==DEF[k])q.set(k,typeof S[k]=='boolean'?+S[k]:S[k]);return new URL('s/'+`${S.clad}-${S.lay}-${area()<14?'s':area()>22?'l':'m'}`+'/?'+q,location.href).href};
+const words=()=>`This is the garden room I designed with Blue Mountain: ${m1(S.w)} × ${m1(S.d)} m, ${S.clad=='black'?'black timber':'red cedar'}.\n\nSee my design: ${link()}\n\nBlue Mountain website: ${new URL('../',location.href).href}`;
 const png=b=>createImageBitmap(b).then(m=>{const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/png'))});
-$('shr-w').onclick=async()=>{const f=new File([made],'my-garden-room.jpg',{type:'image/jpeg'}),touch=matchMedia('(pointer:coarse)').matches;
- if(touch&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
- const b=$('shr-w');b.disabled=true;b.textContent='Copying…';let ok=true;try{await navigator.clipboard.write([new ClipboardItem({'image/png':png(made)})])}catch(e){ok=false;try{await saveFile(made)}catch(e){}}b.disabled=false;b.textContent='Share on WhatsApp';shm('');
- $('shr-nt').textContent=ok?'Picture copied. Now paste it in WhatsApp':'Picture saved. Now add it in WhatsApp';
- $('shr-n2').innerHTML=!ok?'Press <b>+</b> beside the message box and choose the picture from your downloads.':touch?'Press and hold the message box, then choose <b>Paste</b>.':`Click the message box and press <kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl'}</kbd> <kbd>V</kbd>. Your picture appears.`;
- $('shr-go').href='https://wa.me/?text='+encodeURIComponent(`This is the garden room I designed with Blue Mountain: ${m1(S.w)} × ${m1(S.d)} m, ${S.clad=='black'?'black timber':'red cedar'}.`);
- $('shr-n').hidden=false;$('shr-a').hidden=true;$('shr-go').focus({preventScroll:true});$('shr-n').scrollIntoView({block:'nearest'})};
-$('shr-b').onclick=()=>{$('shr-n').hidden=true;$('shr-a').hidden=false;$('shr-w').focus()};
+const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+$('shr-w').onclick=async()=>{const f=new File([made],'my-garden-room.jpg',{type:'image/jpeg'}),pack=IOS?{files:[f]}:{files:[f],text:words()};
+ if(TOUCH&&navigator.canShare?.(pack)){try{await navigator.share(pack);return}catch(e){if(e.name=='AbortError')return}}
+ const u='https://wa.me/?text='+encodeURIComponent(words());$('shr-go').href=u;open(u,'_blank','noopener');shm('');$('shr-n').hidden=false;$('shr-a').hidden=true;$('shr-nt').focus({preventScroll:true})};
+$('shr-c').onclick=async()=>{const b=$('shr-c');b.disabled=true;b.textContent='Copying…';try{await navigator.clipboard.write([new ClipboardItem({'image/png':png(made)})]);shm(TOUCH?'Copied. Press and hold the WhatsApp message box, then choose Paste.':`Copied. Click the WhatsApp message box and press ${/Mac/.test(navigator.platform)?'⌘ V':'Ctrl + V'}.`)}catch(e){try{await saveFile(made);shm('Picture saved. In WhatsApp, press + and choose it from your downloads.')}catch(e){shm('The picture could not be copied. Press and hold it to save it instead.')}}b.disabled=false;b.textContent='Copy the full sheet'};
+$('shr-b').onclick=()=>{shm('');$('shr-n').hidden=true;$('shr-a').hidden=false;$('shr-w').focus()};
 const saveFile=async b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='my-garden-room.jpg';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),20000)};
 if(HAS){$('png').hidden=$('ask-pw').hidden=false;$('png').onclick=()=>picture($('png'));$('ask-p').onclick=()=>picture($('ask-p'))}
 /* ---------- quote ---------- */
@@ -308,3 +316,4 @@ PL.forEach(([w,d],i)=>$('pl-'+i).onclick=()=>{mark();S.w=w;S.d=d;clampA('w');set
 /* ---------- start ---------- */
 const start=d=>{if(d&&d.S){S=norm(d.S);P={...P,...d.P};night=!!d.night;tab=Math.min(3,d.tab|0);['q-name','q-phone','q-email','q-area'].forEach((i,n)=>{if(d.q&&d.q[n])$(i).value=d.q[n]})}panel();list();setView(tab==3?'inside':'garden');if(HAS){try{init();build();const ro=new ResizeObserver(()=>dirty=true);ro.observe($('stage'));loop();hint('Drag to turn the room')}catch(e){console.error(e);say('The 3D picture could not start in this browser.')}}else{$('load').hidden=true;$('dim').textContent='';say('The 3D picture needs WebGL, which this browser has turned off.')}};
 start();
+if(shared){const w=setInterval(()=>{if($('load').hidden){clearInterval(w);say('This is a shared design. Change anything you like.')}},400)}
