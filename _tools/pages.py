@@ -1,0 +1,320 @@
+# The words and photos on every page except the home page and the two designers.
+# Change something here, then run:  python3 _tools/build.py
+G = 'insulated-garden-rooms-cork'
+O = 'insulated-garden-office-cork-city'
+M = 'modular-garden-homes-by-blue-mountain-garden-rooms'
+P = 'insulated-prefab-homes'
+T = 'tiny-garden-homes-ireland'
+C = 'chalets-extensions-tiny-homes-cork-city'
+S = 'sustainable-garden-rooms-ireland'
+PR = 'blue-mountain-garden-room-prices-and-specification'
+GA = 'view-gallery'
+TE = 'testimonials'
+F = 'garden-rooms-cork-faq'
+A = 'about-blue-mountain-garden-rooms-cork'
+CO = 'contact-blue-mountain-garden-rooms'
+R = 'garden-room-review-blue-mountain'
+PV = 'privacy-policy'
+
+SIZE = 'Garden home, 32 to 45 m²'
+RULES = 'https://www.irishstatutebook.ie/eli/2026/si/340/made/en/print'
+
+REVIEWS = [
+    ('F Mc, Midleton', ['We are delighted with our gardenroom, it’s warm and cozy. It has been a great addition to our home. Conor was a pleasure to deal with, he listened to all our ideas and collaborated with us to finish with a high spec shed and office space.']),
+    ('Peter, Blackrock', ['We love our new garden room and Conor, and all the crew were absolutely brilliant to deal with throughout the whole process. It was the most stress-free building project that I have ever been involved in. The garden was left spotless at the end of every working day. The room is exactly what we asked for and the high level of sustainability involved in the construction is an added bonus.']),
+    ('Conor, Wilton', ['I engaged Blue Mountain Garden Rooms to construct a 4 x 3.5 home office for me in Sept. 2024. I was looking for a contemporary finish that didn’t look like a shed or log cabin style unit and could be customised to suit the space in my garden. Conor and his team were excellent to deal with and delivered exactly what I needed and for a good price compared to some of the larger companies.', 'I am extremely satisfied with the end product and would highly recommend them.']),
+    ('R, Douglas', ['Conor and his team did a wonderful job for us, from beginning to end they were always true to their word appointment wise, delivery times etc. Conor always talked through the process and showed creativity and flexibility around the planning and layout of our garden room. it was overall a really pleasant experience and they always seemed to keep everything tidy and in order after a day working in the garden even a very muddy one.']),
+    ('Rory, Cork', ['We recently completed a project (home office and workshop combined) here in Cork and I’d like to leave some feedback for your website.', 'Apart from the high quality design and material of construction of the build, I’d also like to compliment Conor McManus on his responsiveness, attention to detail and willingness to accommodate requests for revisions to the design during the build.', 'We are delighted with the finished product and feel that we now have something unique and more importantly, is customized to our needs and looks fantastic in our garden. Our sincere thanks to Conor, his team and Rooms Outside – we would have no hesitation on recommending them to other customers.']),
+    ('Brian, Mallow', ['Very high quality finish achieved with Conor’s outside room. Conor was great to deal with, took care of everything and very accommodating.', 'Would have no issues recommending.']),
+    ('Maeve, Clonakilty', ['Conor and his team arrived on time, and worked and installed our room efficiently and within the time frame. We are delighted with the room and would recommend Conor and his team.']),
+]
+
+PHOTOS = {
+    'roof': 'Cedar garden room with a flowering roof and two steps to a sunny lawn',
+    'room': 'Cedar garden room with corner glass, lit up',
+    'office': 'Cedar home office lit up, with a desk chair and sofa inside',
+    'games': 'Black timber games room behind two young birch trees',
+    'studio': 'Black timber studio with plants and a desk inside, and pots by the steps',
+    'bifold': 'Long black timber room with four glass doors',
+    'stones': 'Cedar garden room with stepping stones across a lawn',
+    'fields': 'Black garden office in front of open fields',
+    'dusk': 'Cedar garden room at dusk with the lights on',
+    'store': 'Black garden room with a store, hanging baskets and a stone path',
+    'trestle': 'Cedar garden room with a desk inside, seen through the sliding doors',
+    'extension': 'White rendered house extension with large sliding doors',
+}
+HOMES = {
+    'black-l1-yellow': 'Black timber modular home with a corner entrance and a yellow front door',
+    'cedar-s1-blue': 'Cedar modular home with a deep blue front door',
+    'black-s2-yellow': 'Long black timber two bedroom home with a yellow front door',
+    'cedar-s2-white': 'Long cedar two bedroom home with a white front door',
+    'black-s1-green': 'Black timber modular home with a dark green front door',
+}
+
+# Block types: split (heading, html) · rows (heading, intro, [(title, text)]) · photo (name) · home (name, caption)
+#              pair (name, name) · say (number of the review, short quote) · faq (heading, [(question, answer)]) · html (raw)
+PAGES = {
+G: dict(nav='Garden rooms', title='Insulated Garden Rooms Cork | Blue Mountain', short='Garden rooms',
+  desc='Insulated timber garden rooms, made in Cork and used all year round. Studios, gyms, games rooms and offices up to 30 m². Get a free quote.',
+  h1='Insulated garden rooms in Cork', lead='A warm, finished room a few steps from your back door. We make it in Cork, in cedar or black timber, to fit your garden.',
+  img='room', cta2=('designer/', 'Design your garden room'),
+  blocks=[
+    ('split', 'Built for an Irish winter', '<p>A shed keeps the rain off. A garden room has to be somewhere you want to sit in January. Ours have natural fibre insulation in the walls, roof and floor, A-rated double glazing and a heater, so you can use them every day of the year.</p><p>Outside, the timber sits over a breathable membrane with an air gap behind it. That lets the walls dry out after rain, which matters in Cork.</p>'),
+    ('rows', 'What people use them for', 'Every room is made to order, so the layout follows what you want to do in it.', [
+      ('Home office', 'A quiet place to work, with power, light and a door you can close. <a href="../{O}/">More about garden offices</a>.'),
+      ('Studio', 'Good daylight for painting, music, crafts or treatments.'),
+      ('Gym', 'A firm floor, fresh air and no monthly membership.'),
+      ('Games or sitting room', 'Somewhere for teenagers, friends or a bit of peace.'),
+      ('Room and store in one', 'A finished room on one side and a store for bikes and tools on the other.')]),
+    ('pair', 'games', 'store'),
+    ('rows', 'What you get as standard', 'We finish everything except painting the inside walls.', [
+      ('Structure', 'A structural timber frame with double skin wall and roof panels.'),
+      ('Outside', 'Cedar, larch or another cladding we agree with you.'),
+      ('Power and light', 'Four double sockets, four lights inside, three outside, a heater and a fuse board.'),
+      ('Inside', 'A finished floor with skirting, and walls that are ready to paint.'),
+      ('Base', 'Galvanised steel piles, so there’s no concrete to pour.')]),
+    ('html', '<p class="more"><a href="../{PR}/">See the full specification and what a garden room costs</a></p>'),
+    ('say', 1, 'It was the most stress-free building project that I have ever been involved in.'),
+    ('faq', 'Before you decide', [
+      ('Do I need planning permission for a garden room?', 'Usually not up to 30 m², counting your other sheds, if it sits behind the front of the house, a flat roof is no higher than 3 metres and at least 25 m² of private garden is left open. It can’t be lived or slept in. <a href="../#planning">See the rules</a>.'),
+      ('What sizes can I have?', 'Any size up to 30 m² for a garden room. Bigger than that, look at our <a href="../{M}/">modular homes</a>.'),
+      ('How long does it take?', 'Usually two to three weeks on site once the ground is ready.'),
+      ('Where do you build?', 'Cork city and county, and the wider Munster region.')])]),
+
+O: dict(nav='Garden offices', title='Garden Offices Cork | Insulated Home Offices | Blue Mountain', short='Garden offices',
+  desc='Insulated garden offices made in Cork, wired, heated and ready to work in. Design yours online, then get a free quote from Blue Mountain.',
+  h1='Garden offices, made in Cork', lead='Leave the kitchen table behind. Your office is a few steps away, warm in winter, with the wiring already done.',
+  img='office', cta2=('designer/', 'Design your garden office'), use='Home office',
+  blocks=[
+    ('split', 'Work at home without working in the house', '<p>A spare room is still in the middle of family life. A garden office gives you a door to close at nine and another to lock at five, and there’s no commute and no rent.</p><p>It also looks right in a garden. The outside is cedar or black timber, not steel sheeting.</p>'),
+    ('rows', 'Ready for your first morning', 'All of this is included.', [
+      ('Power where you need it', 'Four double sockets and the office’s own fuse board.'),
+      ('Light for a full day', 'Wide glass doors for daylight, and four LED downlighters for dark afternoons.'),
+      ('Heat', 'An electric heater, with insulation in the walls, roof and floor to hold it in.'),
+      ('Quiet', 'Thick insulated walls and double glazing between you and the garden.')]),
+    ('photo', 'fields'),
+    ('split', 'Room for more than a desk', '<p>Tell us how you work and we’ll plan around it: a second desk, a wall of shelves, a sofa for visitors, or a store at the back for everything else. If the job changes, the room can become a studio, a gym or somewhere for the children.</p><p>Think about internet early. We can talk through how to bring a cable from the house when we survey the garden.</p>'),
+    ('say', 2, 'Conor and his team were excellent to deal with and delivered exactly what I needed.'),
+    ('faq', 'Garden office questions', [
+      ('How big should a garden office be?', 'One of our customers in Wilton has a 4 × 3.5 metre office. That’s a comfortable size for one person with a desk and storage. You can try different sizes in the <a href="../designer/">designer</a>.'),
+      ('Do I need planning permission for a garden office?', 'Usually not up to 30 m², if your garden meets the conditions. If clients or staff will be coming and going, tell us, because business use can change the answer. <a href="../#planning">See the rules</a>.'),
+      ('Will it be warm enough in winter?', 'Yes. It’s insulated all round, has A-rated glazing and comes with a heater.'),
+      ('What does it cost?', 'Finished rooms start at €25,250 including VAT. <a href="../{PR}/">See what’s included</a>, then ask us for a price for yours.')])]),
+
+M: dict(nav='Modular homes', title='Modular Homes Cork | Garden Homes to 45 m² | Blue Mountain', short='Modular homes',
+  desc='Timber modular homes made in Cork. One and two bedroom layouts from 32 to 45 m². Design your own online, then get a free quote.',
+  h1='Modular homes, made in Cork', lead='A small timber home with a proper kitchen, bathroom and bedroom, made off site and put up in your garden.',
+  home='black-l1-yellow', cta2=('homes/', 'Design your modular home'), size=SIZE,
+  blocks=[
+    ('split', 'What is a modular home?', '<p>It’s a home made in sections indoors, then brought to your site and assembled. The timber stays dry, the measurements stay exact, and bad weather holds up far less of the work.</p><p>Ours have an insulated timber frame, and are planned around your site and how you want to live.</p>'),
+    ('rows', 'Three layouts to start from', 'Each one can be changed. Our free designer lets you move through every room.', [
+      ('Corner home', 'A living room and kitchen in the corner, with a bedroom, a study and a shower room.'),
+      ('Straight home', 'One bedroom in a simple, compact plan that suits one person or a couple.'),
+      ('Two bedroom home', 'Long and narrow, with a bedroom at each end and the living space in the middle.')]),
+    ('home', 'black-s2-yellow', 'Computer illustration from our modular home designer'),
+    ('split', 'Do you need planning permission?', '<p>Since 27 July 2026, a home of 32 to 45 m² in your own back garden can be exempt. It has to be used along with the main house, which you own and live in. It can’t be sold separately or let short term, and it must meet building regulations.</p><p>There are other conditions, and you have to notify the council at least 14 days before work starts. A home on its own site normally needs permission. <a href="../#planning">Read the main conditions</a> or <a href="{RULES}" target="_blank" rel="noopener">the official rules</a>.</p>'),
+    ('rows', 'Why build this way', '', [
+      ('Less time on site', 'Most of the work is done before anything reaches your garden.'),
+      ('Fewer surprises', 'The design and price are agreed before we start making it.'),
+      ('Low running costs', 'Insulated walls, roof and floor, with A-rated glazing.'),
+      ('Kinder materials', 'Timber frame and natural insulation. <a href="../{S}/">See our carbon figures</a>.')]),
+    ('faq', 'Modular home questions', [
+      ('How much does a modular home cost?', 'It depends on the size, layout, finish and ground, so we price each one. The quote is free. Start with the <a href="../homes/">designer</a> and send us what you make.'),
+      ('How long does it take?', 'Most can be finished within a few months. We’ll give you dates with your quote.'),
+      ('Can a parent or grown-up child live in it?', 'That’s what many people want one for. The exemption is for a home used along with the main house. We’ll go through your situation with you first.'),
+      ('Can I rent it out?', 'Short-term letting isn’t allowed under the exemption. If you want to let it, talk to us and your council before you plan anything.')])]),
+
+P: dict(nav='Prefab homes', title='Prefab Homes Cork | Insulated Timber Prefabs | Blue Mountain', short='Prefab homes',
+  desc='Insulated prefab homes in timber, made off site in Cork. How they’re built, how they compare with a block build, and how to get a free quote.',
+  h1='Prefab homes that don’t look it', lead='Forget the school prefab. These are insulated timber homes, made off site with care and finished to live in.',
+  home='cedar-s1-blue', cta2=('homes/', 'Design your prefab home'), size=SIZE,
+  blocks=[
+    ('split', 'What prefab means now', '<p>Prefab is short for prefabricated: made somewhere else first. The wall, roof and floor panels are built off site, then assembled in your garden.</p><p>It’s the same idea as a modular home, and people use both words. What matters is the quality of the panels, the insulation inside them and how they’re put together.</p>'),
+    ('rows', 'How it’s put together', '', [
+      ('Steel piles, not concrete', 'Galvanised piles hold the building up. They barely disturb the ground and can be removed and reused.'),
+      ('Timber frame', 'Structural timber, stiffened with sheathing board.'),
+      ('Insulation', 'Natural fibre insulation in the walls, roof and floor.'),
+      ('Weatherproof skin', 'A breathable membrane, an air gap and timber cladding on the outside.')]),
+    ('home', 'cedar-s2-white', 'Computer illustration from our modular home designer'),
+    ('html', '''<section class="wrap sec"><h2>Prefab or block built?</h2><div class="tb"><table><thead><tr><th scope="col"></th><th scope="col">Our timber prefab</th><th scope="col">Block build</th></tr></thead><tbody>
+<tr><th scope="row">Where the work happens</th><td>Mostly off site</td><td>Mostly in your garden</td></tr>
+<tr><th scope="row">Foundations</th><td>Steel piles</td><td>Usually poured concrete</td></tr>
+<tr><th scope="row">Weather delays</th><td>Fewer</td><td>More likely</td></tr>
+<tr><th scope="row">Weight</th><td>About a fifth of an equivalent block build</td><td>Heavier to move and support</td></tr>
+<tr><th scope="row">At the end of its life</th><td>Can be taken apart and reused</td><td>Usually demolished</td></tr></tbody></table></div></section>'''),
+    ('faq', 'Prefab questions', [
+      ('Is a prefab home a permanent home?', 'Yes. It’s built to last and has to meet the same building regulations as any other home.'),
+      ('How long will the outside last?', 'Our cedar cladding is expected to last up to 40 years.'),
+      ('Can I choose the layout?', 'Yes. Start with one of three layouts in the <a href="../homes/">designer</a>, then change the size, windows, kitchen and finishes.'),
+      ('Do I need planning permission?', 'A home of 32 to 45 m² in your own back garden can be exempt if it meets the conditions. Most others need permission. <a href="../#planning">See the conditions</a>.')])]),
+
+T: dict(nav='Tiny homes', title='Tiny Homes Cork, Ireland | Small Timber Homes | Blue Mountain', short='Tiny homes',
+  desc='Tiny homes built in Cork with a kitchen, shower room and bedroom. See the layouts, the planning rules for Ireland and how to get a free quote.',
+  h1='Tiny homes, built in Cork', lead='Everything you need from a home, on a smaller footprint that’s easier to heat, clean and pay for.',
+  home='black-s1-green', cta2=('homes/', 'Design your tiny home'), size=SIZE,
+  blocks=[
+    ('split', 'Small, but a real home', '<p>A tiny home is usually somewhere between 20 and 50 m². Ours have a living room and kitchen, a shower room and one or two bedrooms, all insulated for year-round living.</p><p>These are homes that stay where they’re built. They aren’t caravans or sheds with a bed in them.</p>'),
+    ('rows', 'Why people go smaller', '', [
+      ('A place for family', 'Room for a parent, or a son or daughter who can’t find a home of their own, close to the house.'),
+      ('Lower bills', 'There’s less space to heat, and the insulation keeps the warmth in.'),
+      ('Less upkeep', 'A small home is quick to clean and simple to look after.'),
+      ('Downsizing', 'Keep your garden and your neighbours, with fewer rooms to mind.')]),
+    ('home', 'black-l1-yellow', 'Computer illustration from our modular home designer'),
+    ('split', 'The size that matters: 32 m²', '<p>Under the 2026 rules, a home in your back garden can be exempt from planning permission if it’s between 32 and 45 m² and meets the other conditions. A smaller one to live in doesn’t fit that exemption, so going a little bigger can be the simpler route.</p><p>Holiday homes and homes on their own site are a different matter and normally need permission. <a href="../#planning">See the main conditions</a>.</p>'),
+    ('faq', 'Tiny home questions', [
+      ('Can I live in a tiny home in Ireland?', 'Yes, if it meets building regulations and either has planning permission or meets the conditions for the exemption.'),
+      ('Can I use one for Airbnb?', 'Not under the garden home exemption, which rules out short-term letting. Ask your council before you plan a holiday let.'),
+      ('Can it have two bedrooms?', 'Yes. Our two bedroom layout fits within 45 m². <a href="../homes/">Try it in the designer</a>.'),
+      ('How much does a tiny home cost?', 'We price each one for the layout, finish and site. The quote is free and there’s no obligation.')])]),
+
+C: dict(nav='Chalets and extensions', title='Garden Chalets and Home Extensions Cork City | Blue Mountain', short='Chalets and extensions',
+  desc='Garden chalets and timber frame home extensions in Cork. Add space beside the house or attached to it, with a free quote from Blue Mountain.',
+  h1='Garden chalets and home extensions', lead='More space at the end of the garden, or joined on to the house. We build both in insulated timber frame.',
+  img='extension', cta2=('homes/', 'Design a garden home'),
+  blocks=[
+    ('split', 'Attached, or on its own?', '<p>An extension suits you if the new space has to be part of the house, like a bigger kitchen. A separate chalet or garden room keeps the building work away from your home and gives you somewhere quieter.</p><p>If you aren’t sure, ask us. We’ll look at the house and garden and tell you honestly which makes more sense.</p>'),
+    ('rows', 'Which one suits you', '', [
+      ('Home extension', 'Joined to the house, with large glass doors to the garden. It has its own planning rules, and we’ll check them with you.'),
+      ('Garden chalet or tiny home', 'A small home with a kitchen, shower room and bedroom, from 32 to 45 m². <a href="../{T}/">See tiny homes</a>.'),
+      ('Garden room', 'An office, studio, gym or games room up to 30 m². Not for sleeping in. <a href="../{G}/">See garden rooms</a>.')]),
+    ('pair', 'stones', 'bifold'),
+    ('split', 'One team from start to finish', '<p>We survey the site, agree the design with you, make the panels off site and put the building up. You deal with the same people all the way through.</p><p>It’s insulated timber frame throughout, so an extension gets the same warm walls and A-rated glazing as our garden rooms.</p>'),
+    ('say', 4, 'We are delighted with the finished product.'),
+    ('faq', 'Good to know', [
+      ('Do extensions need planning permission?', 'Small ones at the back of a house are often exempt, but it depends on the house and what’s been added before. We’ll go through it with you, and your council can confirm.'),
+      ('Can people sleep in a garden chalet?', 'Yes, if it’s built as a home, at 32 to 45 m², and meets the conditions. A garden room can’t be slept in.'),
+      ('How do I get a price?', 'Ask for a free quote and tell us roughly what you’re thinking. We’ll ring you, then visit.')])]),
+
+S: dict(nav='Sustainability', title='Sustainable Garden Rooms Ireland | Low Carbon Timber | Blue Mountain', short='Sustainability',
+  desc='Timber garden rooms that store more carbon than it takes to make them. Natural insulation, no concrete and local materials. See the figures.',
+  h1='Garden rooms that store more carbon than they use', lead='Timber frame, insulation made from recycled newspaper and no concrete. An independent assessment backs up the figures.',
+  img='roof', cta2=('designer/', 'Design your garden room'),
+  blocks=[
+    ('html', '''<section class="wrap sec carb"><div><h2>The figures for a 12 m² room</h2><p>These come from a carbon assessment by Sustineo. They cover the materials in the base, walls and roof.</p></div><div><div class="bar"><b>3,900 kg</b><i></i>stored in the timber and natural materials</div><div class="bar b"><b>1,660 kg</b><i></i>released in making them (both in CO₂e)</div></div></section>'''),
+    ('rows', 'Against the usual alternatives', 'The same assessment compared our room with two others of the same size, both on a concrete base.', [
+      ('71% less material than a log cabin', 'By weight, our room is 29% of a comparable log cabin.'),
+      ('88% less than a block build', 'By weight, it’s 12% of a comparable block-built room.')]),
+    ('photo', 'studio'),
+    ('rows', 'What we build with', '', [
+      ('Timber', 'FSC-certified timber for the structure. It can be taken apart and used again.'),
+      ('Insulation', 'Made in Cork by Ecocel from recycled newspaper.'),
+      ('Cladding', 'Cedar that’s expected to last up to 40 years, so it isn’t replaced often.'),
+      ('Foundations', 'Galvanised steel piles that can be removed and reused, with very little digging.'),
+      ('Floors', 'Ask us about Marmoleum, our eco-friendly flooring.')]),
+    ('split', 'Less waste, less disturbance', '<p>Cutting panels off site means fewer offcuts and less damage from rain. What’s left over is collected by a licensed waste company. We’ve also removed almost all the wet trades, so a build uses very little water.</p><p>The piles need no heavy digging machinery, which protects roots, soil and whatever lives in it. You can also add a planted roof for bees and other insects.</p>'),
+    ('split', 'Bought close to home', '<p>Our insulation is made in Cork and our windows are made in Ballincollig by Classic Windows. We buy from Cork suppliers where we can, which cuts down on transport and keeps the work local.</p>'),
+    ('faq', 'Questions about materials', [
+      ('Is the newspaper insulation safe and warm?', 'Yes. It’s cellulose insulation from Ecocel, a widely used product, and it fills the walls, roof and floor.'),
+      ('Can the room be moved or reused?', 'The panels can be dismantled and the piles taken out, so much of the building can be used again.'),
+      ('Can I have a green roof?', 'Yes, as an optional extra. Tell us early, because we adapt the roof structure for it.')])]),
+
+PR: dict(nav='Prices', title='Garden Room Prices Cork | Costs and Specification | Blue Mountain', short='Prices and specification',
+  desc='Garden rooms from €25,250 including VAT. See everything that’s included, what changes the price, and how to get a free quote for your garden.',
+  h1='Garden room prices and what’s included', lead='Finished rooms start at €25,250 including VAT. Yours will depend on the size, the ground and the finish, so we price each one for you.',
+  img='dusk', cta2=('designer/', 'Design your garden room'),
+  blocks=[
+    ('rows', 'What changes the price', 'We confirm your price after we’ve seen the garden, before you commit to anything.', [
+      ('Size', 'The biggest factor. Rooms can be made to any size you need.'),
+      ('Glass', 'Wider doors, corner glass and extra windows add to the cost.'),
+      ('The ground and access', 'Slopes, soft ground or a narrow side passage can mean more work.'),
+      ('Power', 'How far the room is from your fuse board.'),
+      ('Extras', 'A planted roof, different flooring or a store at one end.')]),
+    ('html', '''<section class="tint"><div class="wrap sec"><h2>Everything here is included</h2><p class="lead2">We do it all except paint the inside walls.</p><div class="tb"><table><tbody>
+<tr><th scope="row">Frame</th><td>Structural timber frame, strengthened with structural sheathing board. Double skin wall and roof panels.</td></tr>
+<tr><th scope="row">Insulation</th><td>Natural fibre insulation in the walls, roof and floor.</td></tr>
+<tr><th scope="row">Cladding</th><td>Cedar, larch or another finish we agree with you, over a breathable membrane with a ventilated gap.</td></tr>
+<tr><th scope="row">Roof</th><td>Warm, insulated and draught-proofed.</td></tr>
+<tr><th scope="row">Windows and doors</th><td>uPVC with A-rated double glazing in 70 mm A-rated frames.</td></tr>
+<tr><th scope="row">Electrics</th><td>Four double sockets, four LED downlighters inside, three outside, an electric heater and a fuse board.</td></tr>
+<tr><th scope="row">Floor</th><td>Laminate, with an allowance of €20 per m². 100 mm skirting, supplied and fitted.</td></tr>
+<tr><th scope="row">Inside walls</th><td>Plasterboard, skimmed or taped and jointed, ready to paint.</td></tr>
+<tr><th scope="row">Plinth</th><td>Coated steel around the base.</td></tr></tbody></table></div></div></section>'''),
+    ('split', 'How to get your price', '<p>Design a room online or answer four quick questions. We’ll ring you to talk it through, then visit to survey the garden and confirm the price. There’s no charge and no obligation.</p>'),
+    ('faq', 'Price questions', [
+      ('Is VAT included?', 'Yes. The starting price of €25,250 includes VAT and is subject to a site survey.'),
+      ('Is there anything I’ll have to pay for myself?', 'Painting the inside walls is up to you. If your site needs anything unusual, we’ll tell you before you commit.'),
+      ('How much does a modular home cost?', 'Homes are priced individually because kitchens, bathrooms and connections vary so much. <a href="../homes/">Design one</a> and we’ll quote for it.'),
+      ('Is a garden room cheaper than an extension?', 'Often, because there’s less work on site and nothing has to be knocked through. Ask us to price what you need and compare.')])]),
+
+GA: dict(nav='Gallery', title='Garden Rooms Gallery | Photos of Rooms Built in Cork | Blue Mountain', short='Gallery',
+  desc='Photos of finished garden rooms, offices, studios and extensions by Blue Mountain. See cedar and black timber rooms in real gardens.',
+  h1='Rooms we’ve built', lead='Real rooms in real gardens. Tap a photo to see it bigger.', plain=True, cta2=('designer/', 'Design your garden room'),
+  blocks=[('gallery',)]),
+
+TE: dict(nav='Reviews', title='Garden Room Reviews | Blue Mountain Customers in Cork', short='Reviews',
+  desc='What customers in Midleton, Blackrock, Wilton, Douglas, Mallow and Clonakilty say about their Blue Mountain garden rooms.',
+  h1='What our customers say', lead='In their own words, from Midleton to Clonakilty.', plain=True, cta2=('{R}/', 'Leave a review'),
+  blocks=[('reviews',), ('photo', 'store')]),
+
+F: dict(nav='Questions', title='Garden Rooms Cork FAQ | Planning, Cost and Build Time | Blue Mountain', short='Questions and answers',
+  desc='Straight answers about garden rooms in Cork: planning permission, prices, insulation, build time, foundations and garden homes.',
+  h1='Garden rooms in Cork: your questions answered', lead='If yours isn’t here, ring us on <a href="tel:0863644077">086 364 4077</a>.', plain=True, cta2=('designer/', 'Design your garden room'), schema='faq',
+  blocks=[
+    ('faq', 'Planning', [
+      ('Do I need planning permission for a garden room in Cork?', 'Usually not up to 30 m², as long as your sheds and garden rooms add up to 30 m² or less, it’s behind the front of the house, 25 m² of private garden is left open and a flat roof is no higher than 3 metres. It can’t be lived or slept in. <a href="../#planning">See the full summary</a>.'),
+      ('Can someone live in a garden room?', 'No. For that you need a garden home. One of 32 to 45 m² in your own back garden can be exempt from planning permission if it meets the conditions. <a href="../{M}/">See modular homes</a>.'),
+      ('When did the rules change?', 'On 27 July 2026. Older advice online often gives 25 m² as the limit for a garden room.'),
+      ('Who can confirm it for my house?', 'Your local authority’s planning office. We’ll go through the conditions with you first, so you know what to ask.')]),
+    ('faq', 'Cost', [
+      ('How much does a garden room cost?', 'Finished rooms start at €25,250 including VAT. Size, ground and finish all change the price, so we quote for each one. <a href="../{PR}/">See what’s included</a>.'),
+      ('Is the quote free?', 'Yes. We ring you, then visit to survey the garden. There’s no charge and no obligation.')]),
+    ('faq', 'The build', [
+      ('How long does it take to build?', 'Usually two to three weeks on site once the ground is ready.'),
+      ('Will you be pouring concrete?', 'No. The room sits on galvanised steel piles, which barely disturb the ground.'),
+      ('Will the garden be a mess?', 'The panels are made off site, so there’s much less work in your garden. Peter in Blackrock told us it was “left spotless at the end of every working day”.'),
+      ('What do I have to do myself?', 'Paint the inside walls. We finish everything else.')]),
+    ('faq', 'Living with it', [
+      ('Is it warm enough to use in winter?', 'Yes. It has natural fibre insulation in the walls, roof and floor, A-rated double glazing and an electric heater.'),
+      ('How long will the timber last?', 'Our cedar cladding is expected to last up to 40 years.'),
+      ('What can I use it for?', 'An office, studio, gym, games room, sitting room or workshop. Many people put a store at one end.'),
+      ('How green is it?', 'A 12 m² room stores more carbon in its materials than is released in making them. <a href="../{S}/">See the figures</a>.')]),
+    ('faq', 'Where we work', [
+      ('Which areas do you cover?', 'Cork city, Douglas, Ballincollig, Carrigaline, Kinsale, Midleton, Mallow, Clonakilty, Bantry and the wider Munster region.')])]),
+
+A: dict(nav='About', title='About Blue Mountain Garden Rooms | Garden Room Builders in Cork', short='About us',
+  desc='Blue Mountain designs, makes and installs timber garden rooms and modular homes from its base at Marina Commercial Park in Cork.',
+  h1='Garden room builders in Cork', lead='We design, make and install timber garden rooms and small homes from Marina Commercial Park in Cork city.',
+  img='stones', cta2=('{CO}/', 'Contact us'),
+  blocks=[
+    ('split', 'Why we started', '<p>More people wanted space to work at home, and most of what was for sale was a shed or a log cabin. We thought a room in the garden should be as warm and well made as a room in the house, and that it could be built without pouring concrete.</p><p>That’s still what we do. Conor and the team look after each job from the first call to the day you get the key.</p>'),
+    ('rows', 'What we look after', '', [
+      ('Survey and design', 'We visit, measure and agree the design with you.'),
+      ('Making it', 'Timber frame, insulation and panels, made off site.'),
+      ('Installing it', 'Piles, assembly, glazing and cladding.'),
+      ('Finishing it', 'Electrics, lights, floor, skirting and walls ready to paint.')]),
+    ('photo', 'trestle'),
+    ('split', 'We shop local', '<p>Our insulation is made in Cork by <a href="https://www.ecocel.ie/" target="_blank" rel="noopener">Ecocel</a> and our windows are made in Ballincollig by <a href="https://classicwindows.ie/" target="_blank" rel="noopener">Classic Windows</a>. We also buy from MD O’Shea, Cork Builders Providers, Brooks and Pat McDonnell Paints.</p><p>We share ideas and best practice with <a href="https://www.roomsoutside.ie/" target="_blank" rel="noopener">Rooms Outside</a> in Dublin.</p>'),
+    ('split', 'Where we work', '<p>Cork city, Douglas, Ballincollig, Carrigaline, Kinsale, Midleton, Mallow, Clonakilty, Bantry and the wider Munster region.</p>'),
+    ('say', 3, 'From beginning to end they were always true to their word.')]),
+
+CO: dict(nav='Contact', title='Contact Blue Mountain Garden Rooms | Cork | 086 364 4077', short='Contact us',
+  desc='Ring 086 364 4077, email or send a message to Blue Mountain Garden Rooms, Marina Commercial Park, Centre Park Road, Cork, T12 X4YW.',
+  h1='Contact us', lead='Ring Conor and the team, or send a message and we’ll get back to you.', plain=True, nolead=True, cta2=None,
+  blocks=[('contact',)]),
+
+R: dict(nav='Leave a review', title='Leave a Review | Blue Mountain Garden Rooms', short='Leave a review',
+  desc='Had a room built by Blue Mountain? Tell us how it went.',
+  h1='Tell us how we did', lead='If we built a room for you, we’d love to hear about it. It helps other people decide.', plain=True, nolead=True, cta2=None,
+  blocks=[('review',)]),
+
+PV: dict(nav='Privacy policy', title='Privacy Policy | Blue Mountain Garden Rooms', short='Privacy policy',
+  desc='What Blue Mountain Garden Rooms does with the details you send through this website, and your rights over them.',
+  h1='Privacy policy', lead='What we collect, why, and what you can ask us to do with it.', plain=True, nolead=True, cta2=None, noquote=True,
+  blocks=[('html', '''<section class="wrap sec prose">
+<h2>Who we are</h2><p>Blue Mountain Garden Rooms, Marina Commercial Park, Centre Park Road, Cork, T12 X4YW. For anything about your details, email <a href="mailto:bluemountaingardenrooms123@gmail.com">bluemountaingardenrooms123@gmail.com</a> or ring <a href="tel:0863644077">086 364 4077</a>.</p>
+<h2>What you send us</h2><p>When you ask for a quote, send a message or leave a review, we receive what you type in: your name, phone number, email address, area and what you’re asking about. If you use one of our designers, your design, its pictures and the floor plan come too.</p>
+<p>We use this to answer you, prepare your quote and carry out any work you ask for. We only send you news and offers if you tick the box to agree, and you can stop them at any time by telling us.</p><p>We only publish a review if you’ve agreed to it.</p>
+<h2>Photos of your garden</h2><p>If you add a photo of your garden to a designer, it stays on your own device. It’s only sent to us if you choose to include it with your quote request.</p>
+<h2>What’s kept in your browser</h2><p>Our designers save your designs in your browser so they’re there when you come back. They aren’t sent to us until you ask for a quote. Clearing your browser’s data removes them.</p><p>This website doesn’t use advertising or analytics cookies.</p>
+<h2>Who else handles it</h2><p>Requests are delivered through Google’s services and kept in our Gmail account. The website is hosted by GitHub, which records technical details such as your IP address to keep the service secure. If you share a design on WhatsApp, WhatsApp’s own privacy policy applies. Google, GitHub and WhatsApp may handle information outside the EU under their own safeguards. We don’t sell your details.</p>
+<h2>How long we keep it</h2><p>We keep enquiries for as long as we need them to deal with your request, and records of work for as long as the law requires.</p>
+<h2>Your rights</h2><p>We rely on your request to us to handle your enquiry, and on your consent for news and offers. You can ask to see, correct or delete the details we hold, ask us to stop using them, or ask for a copy. Email us and we’ll reply within a month.</p><p>If you aren’t happy with how we’ve handled your details, you can complain to the <a href="https://www.dataprotection.ie/" target="_blank" rel="noopener">Data Protection Commission</a>.</p>
+<p class="upd">Last updated 27 December 2026</p></section>''')]),
+}
+
+# Old addresses that now lead somewhere else.
+REDIRECTS = {
+    'customer-testimonials': TE + '/', 'tiny-homes-ireland': T + '/', 'contact-us': CO + '/', 'prices-specification': PR + '/',
+    'thank-you': '', 'blog': '',
+    **{'testimonials/' + s: TE + '/' for s in ('f-mc-midleton', 'conor-wilton', 'peter-blackrock', 'brian-mallow', 'rory-cork', 'maeve-clonakilty', 'r-douglas')},
+}

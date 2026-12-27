@@ -15,3 +15,7 @@ for(const h of document.querySelectorAll('[data-film]')){h.className='tyf';h.inn
  v.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();rest()});
  h.closest('dialog').addEventListener('close',rest)}
 })();
+
+/* close the menu when someone clicks away or presses Escape */
+document.addEventListener('click',e=>{const m=document.querySelector('.menu[open]');if(m&&!m.contains(e.target))m.open=false});
+document.addEventListener('keydown',e=>{const m=document.querySelector('.menu[open]');if(m&&e.key==='Escape'){m.open=false;m.querySelector('summary').focus()}});
