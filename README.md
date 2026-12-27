@@ -6,7 +6,7 @@ The website and garden room designer. Plain web files, so there is nothing to bu
 | --- | --- |
 | `index.html`, `img/` | The main website |
 | `designer/` | The garden room designer, at `/designer/` |
-| `video/garden-room-walkthrough.mp4` | The build walkthrough (1 min 40 s). Not shown on the website yet |
+| `video/garden-room-walkthrough.mp4` | The build walkthrough (1 min 40 s), shown under "From first call to finished room" |
 
 ## See it on your own computer
 
