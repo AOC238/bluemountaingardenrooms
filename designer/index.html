@@ -82,7 +82,7 @@ select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);bo
 </style>
 <section class="band" id="about"><div class="in"><div class="g"><img src="a/about.jpg" alt="Inside a garden room, looking out to the lawn through sliding doors" loading="lazy"><div><h2>A proper room, a few steps from the back door</h2><p>A garden room is a separate, single room built in your garden. It is insulated, wired for power and light, and finished inside like a room in the house, so unlike a shed or summer house you can use it all year.</p><p>People use them as an office, a studio, a gym or a quiet place to sit. They run from 12 to 30 square metres, in whatever shape suits the space.</p></div></div>
 <div id="plans"></div></div></section>
-<section class="band" id="yours"><div class="in"><h2>My designs</h2><div class="g"><div><h3 style="margin-bottom:6px">Current design</h3><dl id="sum"></dl><div class="row"><button class="b q" data-quote>Get my free quote</button><button class="b" id="png" hidden>Save pictures and plan</button><button class="b" id="copy">Copy details</button></div></div>
+<section class="band" id="yours"><div class="in"><h2>My designs</h2><div class="g"><div><h3 style="margin-bottom:6px">Current design</h3><dl id="sum"></dl><div class="row"><button class="b q" data-quote>Get my free quote</button><button class="b" id="png" hidden>Save or share pictures and plan</button><button class="b" id="copy">Copy details</button></div></div>
 <div><h3 style="margin-bottom:14px">Saved</h3><p id="none">Nothing saved yet. Press Save in the designer and each version will be kept here on this device, so you can compare them.</p><div id="list"></div></div></div></div></section>
 <style>
 #ready{background:#0f212d;color:#fff}#ready .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px 48px}#ready p{margin-top:10px;max-width:46ch;color:#d5e0e8;font-size:17px}#ready .b:not(.q){color:#fff;border-color:#fff8}#ready .b:not(.q):hover{background:#fff1}#ready .b{min-height:52px;padding:0 24px}
@@ -106,9 +106,18 @@ select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);bo
 <label class="l">Town or area<input id="q-area" autocomplete="address-level2" maxlength="120"></label>
 <div id="hp" aria-hidden="true"><input id="q-company" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
 <label class="tick"><input type="checkbox" id="q-news"><span id="q-newst">Send me ideas, new projects and offers from Blue Mountain by email and text. I can stop at any time.</span></label>
-<button class="b q" id="ask-go">Get my free quote</button><small>No charge and no obligation. We’ll ring or email you about your quote. Your garden photo isn’t sent. <a href="https://www.bluemountaingardenrooms.ie/privacy-policy">Privacy policy</a></small></form>
-<div id="ask-s" hidden><pre id="ask-m"></pre><div class="two"><a class="b q" id="ask-e" href="#" style="text-decoration:none">Email it to us</a><button class="b" id="ask-c" type="button">Copy the text</button></div><small style="font-size:15px">Or ring <a href="tel:0863644077">086 364 4077</a> and we’ll take it over the phone.</small></div>
+<label class="tick" id="ask-ol" hidden><input type="checkbox" id="ask-own" checked><span>Show the room in my own garden photo. Untick to send it in our sample garden instead.</span></label>
+<button class="b q" id="ask-go">Get my free quote</button><small>No charge and no obligation. We’ll ring or email you about your quote. <span id="ask-n"></span> <a href="https://www.bluemountaingardenrooms.ie/privacy-policy">Privacy policy</a></small></form>
+<div id="ask-s" hidden><pre id="ask-m"></pre><div class="two"><a class="b q" id="ask-e" href="#" style="text-decoration:none">Email it to us</a><button class="b" id="ask-c" type="button">Copy the text</button></div><div id="ask-pw" hidden style="margin-top:18px"><p style="font-size:15px;margin-bottom:10px">Pictures aren’t added to the email by themselves. Save them here, then attach them.</p><button class="b" id="ask-p" type="button" style="width:100%">Save or share pictures and plan</button></div><small style="font-size:15px">Or ring <a href="tel:0863644077">086 364 4077</a> and we’ll take it over the phone.</small></div>
 <div id="ask-d" hidden><p>We’ll ring you to talk it through, then arrange a visit to confirm your price. If you’d rather not wait, ring <a href="tel:0863644077">086 364 4077</a>.</p></div>
 </div></dialog>
-<script type="module" src="app.js?v=3"></script>
+<style>
+#shr{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:12px;width:min(520px,calc(100vw - 28px));max-height:94svh;overflow:auto}#shr::backdrop{background:#081219d9}#shr .p{padding:clamp(18px,3vw,28px)}
+#shr .h{display:flex;justify-content:space-between;gap:14px;align-items:start;margin-bottom:14px}#shr h2{font-size:clamp(24px,4vw,30px)}#shr h2:focus{outline:none}
+#shr img{display:block;width:auto;max-width:100%;max-height:50svh;margin:0 auto 16px;border:1px solid var(--line)}#shr .a{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shr .a .b{min-height:52px;white-space:normal}#shr .wa{background:#0b6b3a;border-color:#0b6b3a;color:#fff}#shr .wa:hover{background:#095a31}#shr .q{grid-column:1/-1}#shr p{font-size:15px;color:var(--soft);margin-top:12px;min-height:1.5em}
+</style>
+<dialog id="shr" aria-labelledby="shr-t"><div class="p"><div class="h"><h2 id="shr-t" tabindex="-1">Your pictures and plan</h2><button class="b sq" id="shr-x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+<img id="shr-i" alt="Your garden room outside, inside and as a floor plan">
+<div class="a"><button class="b wa" id="shr-w" type="button">Share on WhatsApp</button><button class="b" id="shr-s" type="button">Save picture</button><button class="b q" id="shr-q" type="button">Get my free quote</button></div><p id="shr-m" role="status"></p></div></dialog>
+<script type="module" src="app.js?v=4"></script>
 </body></html>
