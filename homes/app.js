@@ -335,7 +335,7 @@ const saveFile=async b=>{const l=document.createElement('a');l.href=URL.createOb
 if(HAS){$('png').hidden=$('ask-pw').hidden=false;$('png').onclick=()=>picture($('png'));$('ask-p').onclick=()=>picture($('ask-p'))}
 /* ---------- quote ---------- */
 // Leads service address. Empty: the customer emails or copies the request.
-const LEADS='';
+const LEADS='https://script.google.com/macros/s/AKfycbzbC1Dnf4Q-5FY53rkGlccJVA149IUB5XdtcaTzGiVaajUP6NmH_eHazArKb1QV1IEp/exec';
 const Q=$('ask'),part=n=>{$('ask-f').hidden=n!='f';$('ask-s').hidden=n!='s';$('ask-d').hidden=n!='d'},head=t=>{$('ask-t').textContent=t;Q.scrollTop=0;$('ask-t').focus({preventScroll:true})};
 function openQuote(){$('ask-a').textContent=`${m1(S.w)} × ${m1(S.d)} m in ${S.clad=='black'?'black timber':'red cedar'}`;$('ask-b').textContent=`${LAYS[S.lay].n}, ${LAYS[S.lay].s.toLowerCase()}. The full design goes with your request.`;$('ask-ol').hidden=!LEADS||!photo||!HAS;$('ask-n').textContent=!LEADS||!HAS?'Your garden photo isn’t sent.':'Your pictures and floor plan go with your request.';part('f');if(!Q.open)Q.showModal();head('Get your design priced')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-quote]'))openQuote()});

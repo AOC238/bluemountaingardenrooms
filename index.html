@@ -355,7 +355,7 @@ const O={use:['Home office','Studio','Gym','Games room','Garden sitting room','S
 for(const k in O)$('o-'+k).innerHTML=O[k].map((v,i)=>`<label><input type="radio" name="q-${k}" id="q-${k}-${i}" value="${v}">${v}</label>`).join('');
 document.querySelectorAll('[data-uses]').forEach(e=>e.innerHTML=O.use.map(v=>`<button type="button" data-quote data-use="${v}">${v}</button>`).join(''));
 // Leads service address. Empty: the customer emails or copies the request.
-const LEADS='';
+const LEADS='https://script.google.com/macros/s/AKfycbzbC1Dnf4Q-5FY53rkGlccJVA149IUB5XdtcaTzGiVaajUP6NmH_eHazArKb1QV1IEp/exec';
 const A=$('ask'),st=[...document.querySelectorAll('#qf .st')];let at=0;
 const got=k=>document.querySelector(`[name=q-${k}]:checked`)?.value||'';
 const set=(k,v)=>{const i=O[k].findIndex(x=>x.toLowerCase()===v.toLowerCase());if(i>=0)$(`q-${k}-${i}`).checked=true};
