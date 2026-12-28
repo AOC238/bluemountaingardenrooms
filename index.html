@@ -95,6 +95,7 @@ a{color:inherit}
 .screen .start i{display:grid;place-items:center;width:clamp(76px,9vw,124px);aspect-ratio:1;border-radius:50%;background:#45D0FF;color:#0B2233;margin:0 auto 16px;padding-left:6%;transition:scale .2s}.screen .start i{padding-left:6px}.screen .start:hover i{scale:1.07}.screen .start svg{width:34%;height:auto}
 #start{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,1.4vw,20px);padding-bottom:clamp(14px,3.4vw,44px);background:linear-gradient(rgba(9,20,28,0) 45%,rgba(9,20,28,.72));text-shadow:0 1px 10px rgba(9,20,28,.6)}#start[hidden]{display:none}
 #start i{width:clamp(60px,7.4vw,100px);margin:0}#start span{align-self:flex-end;line-height:clamp(60px,7.4vw,100px)}
+.live #start{align-items:flex-start;justify-content:flex-end;padding:clamp(10px,1.6vw,20px);background:none}.live #start i{display:none}.live #start span{align-self:auto;line-height:1.2;font-size:clamp(15px,1.5vw,19px);background:#45D0FF;color:#0B2233;text-shadow:none;border-radius:99px;padding:.7em 1.15em}
 .after{position:absolute;inset:0;background:rgba(15,33,45,.95);display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:18px}.after[hidden]{display:none}
 .after h3{font-size:clamp(23px,3.4vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1.1}.after .go{justify-content:center}.after button.re{background:none;border:0;color:#D5E0E8;font:600 16px "Albert Sans",sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 .film .under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;margin-top:28px}.film .under p{font-size:19px;font-weight:600}
@@ -399,9 +400,15 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').tex
 // The sales film is named in film.js.
 const FILM=window.BM_FILM;
 const V=$('vsl');if(FILM)V.src=FILM;
-const play=()=>{$('after').hidden=true;$('start').hidden=true;if(!FILM){$('afterT').textContent='The film is nearly ready. You can start here';$('again').textContent='Close';$('after').hidden=false;return}$('still').hidden=true;V.hidden=false;V.controls=true;V.play().catch(()=>{})};
+// It starts by itself with the sound off when it scrolls into view. One tap restarts it with sound.
+let live=false,done=false;
+const quiet=()=>{live=false;$('screen').classList.remove('live');$('cue').textContent='Watch the film'};
+const play=()=>{done=true;if(live){quiet();V.currentTime=0}V.muted=false;$('after').hidden=true;$('start').hidden=true;if(!FILM){$('afterT').textContent='The film is nearly ready. You can start here';$('again').textContent='Close';$('after').hidden=false;return}$('still').hidden=true;V.hidden=false;V.controls=true;V.play().catch(()=>{})};
 $('start').onclick=play;V.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();$('after').hidden=false});
 $('again').onclick=()=>{if(FILM){V.currentTime=0;play()}else{$('after').hidden=true;$('start').hidden=false}};
+V.addEventListener('playing',()=>{if(done)return;live=true;$('still').hidden=true;$('screen').classList.add('live');$('cue').textContent='Tap for sound'});
+V.addEventListener('ended',()=>{if(!done){done=true;quiet();$('start').hidden=true}});
+if(FILM&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData)new IntersectionObserver(([x])=>{if(done)return;if(x.intersectionRatio>=.5&&!A.open){V.muted=true;V.hidden=false;V.play().catch(()=>{if(!done&&!live)V.hidden=true})}else if(!V.paused)V.pause()},{threshold:[0,.5]}).observe($('screen'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;e.preventDefault();if(A.open)A.close();$('screen').scrollIntoView({block:'center'});play()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-quote]'))for(const v of[V,$('buildV')])if(!v.paused)v.pause()});
 
