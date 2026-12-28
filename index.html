@@ -93,6 +93,8 @@ a{color:inherit}
 .screen video,.screen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.screen video{object-fit:contain;background:#000}
 .screen .start{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(rgba(9,20,28,.12),rgba(9,20,28,.5));color:#fff;cursor:pointer;font:600 clamp(17px,2vw,23px) "Albert Sans",sans-serif}
 .screen .start i{display:grid;place-items:center;width:clamp(76px,9vw,124px);aspect-ratio:1;border-radius:50%;background:#45D0FF;color:#0B2233;margin:0 auto 16px;padding-left:6%;transition:scale .2s}.screen .start i{padding-left:6px}.screen .start:hover i{scale:1.07}.screen .start svg{width:34%;height:auto}
+#start{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,1.4vw,20px);padding-bottom:clamp(14px,3.4vw,44px);background:linear-gradient(rgba(9,20,28,0) 45%,rgba(9,20,28,.72));text-shadow:0 1px 10px rgba(9,20,28,.6)}#start[hidden]{display:none}
+#start i{width:clamp(60px,7.4vw,100px);margin:0}#start span{align-self:flex-end;line-height:clamp(60px,7.4vw,100px)}
 .after{position:absolute;inset:0;background:rgba(15,33,45,.95);display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:18px}.after[hidden]{display:none}
 .after h3{font-size:clamp(23px,3.4vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1.1}.after .go{justify-content:center}.after button.re{background:none;border:0;color:#D5E0E8;font:600 16px "Albert Sans",sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 .film .under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;margin-top:28px}.film .under p{font-size:19px;font-weight:600}
@@ -100,7 +102,7 @@ a{color:inherit}
 </style>
 <section class="film" id="film"><div class="wrap">
  <div class="in"><h2>Watch this before you build in your garden</h2><p>See inside a finished room, how it’s made and what you get for your money.</p></div>
- <div class="screen" id="screen"><video id="vsl" playsinline preload="none" hidden></video><img id="still" loading="lazy" src="img/w/dusk-1400.webp" alt="Cedar garden room at dusk, warm light inside"><button class="start" id="start" type="button"><i><svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true"><path d="M0 0l15 8.5L0 17z" fill="currentColor"/></svg></i><span id="cue">Watch the film</span></button>
+ <div class="screen" id="screen"><video id="vsl" playsinline preload="none" hidden></video><img id="still" loading="lazy" src="img/w/conor-film-1400.webp" width="1400" height="788" alt="Conor from Blue Mountain at his desk, talking to the camera"><button class="start" id="start" type="button"><i><svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true"><path d="M0 0l15 8.5L0 17z" fill="currentColor"/></svg></i><span id="cue">Watch the film</span></button>
   <div class="after" id="after" hidden><h3 id="afterT">Ready to talk about yours?</h3><div class="go"><a class="btn q" href="#quote" data-quote>Get my free quote</a><a class="btn line" href="designer/">Design my room</a></div><button class="re" id="again" type="button">Watch it again</button></div></div>
  <div class="under"><p>Free quote. No obligation.</p><div class="go"><a class="btn q" href="#quote" data-quote>Get my free quote</a><a class="btn line" href="designer/">Design my room</a></div></div>
 </div></section>
