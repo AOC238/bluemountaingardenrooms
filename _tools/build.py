@@ -167,7 +167,7 @@ def page(slug, p):
 {foot("../")}
 {"" if p.get("nolead") else f'''<div class="dock" id="dock"><a class="btn white call" href="tel:0863644077" aria-label="Call 086 364 4077">{phone}</a><a class="btn white" href="../{"homes" if "home" in p else "designer"}/">Design yours</a><a class="btn q" href="#quote" data-quote{att}>Free quote</a></div>'''}
 <script src="../site.js?v={VER}"></script>
-<script src="../film.js?v=2"></script>
+<script src="../film.js?v=3"></script>
 </body>
 </html>
 '''

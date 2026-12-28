@@ -2,7 +2,7 @@
    When the sales film is ready: put the file in the video folder and name it here,
    for example 'video/sales-film.mp4'. It then also fills the film slot on the front page.
    Until then the thank-you screens show the walkthrough. */
-const SALES_FILM='';
+const SALES_FILM='video/sales-film.mp4';
 
 (()=>{const base=new URL('.',document.currentScript.src),at=p=>new URL(p,base).href;
 window.BM_FILM=SALES_FILM?at(SALES_FILM):'';
