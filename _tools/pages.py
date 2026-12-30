@@ -16,6 +16,7 @@ CO = 'contact-blue-mountain-garden-rooms'
 R = 'garden-room-review-blue-mountain'
 PV = 'privacy-policy'
 PL = 'garden-room-planning-permission-cork'
+LC = 'log-cabins-ireland'
 
 SIZE = 'Garden home, 32 to 45 m²'
 RULES_ROOM = 'https://www.irishstatutebook.ie/eli/2026/si/338/made/en/print'
@@ -79,6 +80,7 @@ G: dict(nav='Garden rooms', title='Insulated Garden Rooms Cork | Blue Mountain',
     ('say', 1, 'It was the most stress-free building project that I have ever been involved in.'),
     ('faq', 'Before you decide', [
       ('Do I need planning permission for a garden room?', 'Usually not up to 30 m², counting your other sheds, if it sits behind the front of the house, a flat roof is no higher than 3 metres and at least 25 m² of private garden is left open. It can’t be lived or slept in. <a href="../{PL}/">See the rules</a>.'),
+      ('Is it the same as a log cabin?', 'No. Ours has a timber frame filled with insulation, not stacked logs. <a href="../{LC}/">See how they compare</a>.'),
       ('What sizes can I have?', 'Any size up to 30 m² for a garden room. Bigger than that, look at our <a href="../{M}/">modular homes</a>.'),
       ('How long does it take?', 'Usually two to three weeks on site once the ground is ready.'),
       ('Where do you build?', 'Cork city and county, and the wider Munster region.')])]),
@@ -194,7 +196,7 @@ S: dict(nav='Sustainability', title='Sustainable Garden Rooms Ireland | Low Carb
   blocks=[
     ('html', '''<section class="wrap sec carb"><div><h2>The figures for a 12 m² room</h2><p>These come from a carbon assessment by Sustineo. They cover the materials in the base, walls and roof.</p></div><div><div class="bar"><b>3,900 kg</b><i></i>stored in the timber and natural materials</div><div class="bar b"><b>1,660 kg</b><i></i>released in making them (both in CO₂e)</div></div></section>'''),
     ('rows', 'Against the usual alternatives', 'The same assessment compared our room with two others of the same size, both on a concrete base.', [
-      ('71% less material than a log cabin', 'By weight, our room is 29% of a comparable log cabin.'),
+      ('71% less material than a log cabin', 'By weight, our room is 29% of a comparable log cabin. <a href="../{LC}/">Compare the two</a>.'),
       ('88% less than a block build', 'By weight, it’s 12% of a comparable block-built room.')]),
     ('photo', 'studio'),
     ('rows', 'What we build with', '', [
@@ -267,7 +269,8 @@ F: dict(nav='Questions', title='Garden Rooms Cork FAQ | Planning, Cost and Build
       ('What do I have to do myself?', 'Paint the inside walls. We finish everything else.')]),
     ('faq', 'Living with it', [
       ('Is it warm enough to use in winter?', 'Yes. It has natural fibre insulation in the walls, roof and floor, A-rated double glazing and an electric heater.'),
-      ('How long will the timber last?', 'Our cedar cladding is expected to last up to 40 years.'),
+      ('How long will the timber last?', 'Our cedar cladding is expected to last up to 40 years, and charred larch 60 to 70 years.'),
+      ('Is a garden room better than a log cabin?', 'For use all year, look for insulation in the walls, roof and floor. For a summer room, a simple cabin may be enough. <a href="../{LC}/">See how they compare</a>.'),
       ('What can I use it for?', 'An office, studio, gym, games room, sitting room or workshop. Many people put a store at one end.'),
       ('How green is it?', 'A 12 m² room stores more carbon in its materials than is released in making them. <a href="../{S}/">See the figures</a>.')]),
     ('faq', 'Where we work', [
@@ -285,6 +288,37 @@ PL: dict(nav='Planning permission', title='Garden Room Planning Permission Irela
     ('split', 'If you want someone to live in it', '<p>A garden room can’t be a bedroom or a granny flat. For that you need a garden home, which has its own exemption and more conditions.</p><p>The main house has to be the owner’s main home. The garden home shares its water, waste and power connections, can’t be sold separately, can’t be used for short-term letting, and must meet building regulations, including fire safety.</p><p><a href="../{M}/">See our modular homes</a></p>'),
     ('faq', 'Planning questions', [('Is the limit 25 m² or 30 m²?', '30 m². It was 25 m² until 27 July 2026, and many websites still show the old figure.'), ('Can I work from a garden room?', 'Yes, a home office for yourself is one of the most common uses. If clients or staff will be coming and going, ask your council first, because business use can change the answer.'), ('Do my sheds count towards the 45 m² for a garden home?', 'The Department of Housing’s note of November 2026 says only an earlier garden home counts, not other sheds. Some guides still say otherwise, so ask your council to confirm it. You still need 25 m² of private garden left open once everything is counted.'), ('Can I put a garden room in front of my house?', 'Not without planning permission.'), ('Will you check it for me?', 'We’ll go through the conditions with you when we visit, at no charge. Your council has the final say.')]),
     ('split', 'Where this comes from', '<p>The official rules for <a href="{RULES_ROOM}" target="_blank" rel="noopener">garden rooms (S.I. 338 of 2026)</a> and <a href="{RULES}" target="_blank" rel="noopener">garden homes (S.I. 340 of 2026)</a>, and the Department of Housing’s <a href="https://assets.gov.ie/static/documents/e1856a9a/PLR_05-2026_SI_340_of_2026_Class_3A_-_Detached_house_in_the_rear_garden_of_a_principal_house.pdf" target="_blank" rel="noopener">note on garden homes, 6 November 2026</a>. This is a summary, not legal advice, and other conditions apply. Please confirm your own case with your council before you build.</p><p>Last checked 30 December 2026.</p>')]),
+
+LC: dict(nav='Log cabins', title='Log Cabin or Garden Room? How to Choose in Ireland | Blue Mountain', short='Log cabin or garden room?',
+  desc='Thinking about a log cabin in Ireland? How it compares with an insulated garden room for warmth, upkeep, foundations and planning permission.',
+  h1='Log cabin or insulated garden room?', lead='They can look alike in a photo, but they’re built in different ways. Here’s how to tell which one suits what you want to do.',
+  img='trestle', cta2=('designer/', 'Design your garden room'),
+  blocks=[
+    ('split', 'The short answer', '<p>If you want somewhere for summer evenings or a hobby you do now and then, a simple log cabin may be all you need. If you want to work, train or relax in it all year, look for insulation in the walls, roof and floor, whatever the building is called.</p><p>We don’t build log cabins. We build timber framed garden rooms, so we’ve tried to be fair about where each one fits.</p>'),
+    ('html', '''<section class="wrap sec"><h2>How they compare</h2><div class="tb fit"><table><thead><tr><td></td><th scope="col">Traditional log cabin</th><th scope="col">Our garden room</th></tr></thead><tbody>
+<tr><th scope="row">Walls</th><td>Solid timber logs or boards, stacked and locked at the corners</td><td>A timber frame filled with insulation, with cladding outside and plasterboard inside</td></tr>
+<tr><th scope="row">Insulation</th><td>Often the timber itself. Some have more added, so ask</td><td>Natural fibre in the walls, roof and floor</td></tr>
+<tr><th scope="row">Movement</th><td>Stacked logs settle, so doors and windows need an allowance for it</td><td>The walls are a fixed frame, not stacked logs</td></tr>
+<tr><th scope="row">Base</th><td>Often a concrete slab</td><td>Galvanised steel piles, with no concrete</td></tr>
+<tr><th scope="row">Inside</th><td>Usually bare timber</td><td>Smooth walls, ready to paint</td></tr>
+<tr><th scope="row">Planning</th><td colspan="2">The same rules for both</td></tr></tbody></table></div><p class="lead2" style="margin:20px 0 0">Log cabins vary a lot. Some makers use double walls and insulated roofs, so compare the actual specification.</p></section>'''),
+    ('say', 2, 'I was looking for a contemporary finish that didn’t look like a shed or log cabin style unit'),
+    ('rows', 'What to ask before you buy either one', 'Ask every company the same questions and the quotes become much easier to compare.', [
+      ('What’s in the walls, roof and floor?', 'Ask for the type of insulation and how thick it is in each one. A thick log is not the same as an insulated wall.'),
+      ('What happens to rain that gets behind the outside boards?', 'Ours has a breathable membrane and an air gap, so the walls can dry out.'),
+      ('What does it sit on, and is that in the price?', 'A concrete base can be a separate job with a separate bill. Our piles are part of the room.'),
+      ('Are the electrics included?', 'Check for sockets, lights, heating and the fuse board. <a href="../{PR}/">See what we include</a>.'),
+      ('Who puts it up?', 'Some cabins arrive as a kit for you to build. We make and install ours ourselves.'),
+      ('How will the outside age?', 'Ask what timber it is, how long it should last and how often it needs treating.')]),
+    ('photo', 'studio'),
+    ('split', 'Less material for the same space', '<p>An independent assessment by Sustineo compared our 12 m² room with a log cabin of the same size on a concrete base. By weight, ours used 71% less material.</p><p>The timber and natural materials in our room also store more carbon than is released in making them. <a href="../{S}/">See the carbon figures</a>.</p>'),
+    ('faq', 'Log cabin questions', [
+      ('Do I need planning permission for a log cabin in Ireland?', 'The rules look at size, height, position and use, not at whether it’s made of logs. Since 27 July 2026 a cabin or garden room can usually be up to 30 m² without permission, counting your other sheds, if it meets the other conditions. <a href="../{PL}/">See the rules</a>.'),
+      ('Can I live in a log cabin in my garden?', 'Not under the garden room rules, which don’t allow anyone to live in it. A garden home of 32 to 45 m² has its own exemption with more conditions, including building regulations. <a href="../{M}/">See modular homes</a>.'),
+      ('Is a log cabin warm enough in winter?', 'It depends on the insulation, especially in the roof and floor, and on the doors and windows. Ask for the details in writing if you plan to use it every day.'),
+      ('How long does timber cladding last?', 'Our cedar cladding is expected to last up to 40 years, and charred larch 60 to 70 years.'),
+      ('Can a garden room look like a cabin?', 'Yes. Ours are clad in real timber, in cedar, larch or a black finish. You can try the look in our <a href="../designer/">free designer</a>.')]),
+    ('split', 'Where this comes from', '<p>The planning points follow the official <a href="{RULES_ROOM}" target="_blank" rel="noopener">garden room rules (S.I. 338 of 2026)</a>. The points on stacked logs and settling follow the Finnish timber body’s <a href="https://puuinfo.fi/puutieto/timber-construction/log-construction/?lang=en" target="_blank" rel="noopener">guide to log construction</a>. This is a summary, so please confirm your own case with your council before you build.</p>')]),
 
 A: dict(nav='About', title='About Blue Mountain Garden Rooms | Garden Room Builders in Cork', short='About us',
   desc='Blue Mountain designs, makes and installs timber garden rooms and modular homes from its base at Marina Commercial Park in Cork.',
@@ -330,6 +364,6 @@ PV: dict(nav='Privacy policy', title='Privacy Policy | Blue Mountain Garden Room
 # Old addresses that now lead somewhere else.
 REDIRECTS = {
     'customer-testimonials': TE + '/', 'tiny-homes-ireland': T + '/', 'contact-us': CO + '/', 'prices-specification': PR + '/',
-    'thank-you': '', 'blog': '',
+    'thank-you': '', 'blog': '', 'garden-office-ireland': O + '/',
     **{'testimonials/' + s: TE + '/' for s in ('f-mc-midleton', 'conor-wilton', 'peter-blackrock', 'brian-mallow', 'rory-cork', 'maeve-clonakilty', 'r-douglas')},
 }

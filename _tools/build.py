@@ -16,7 +16,7 @@ read = lambda p: open(p, encoding='utf-8').read()
 def write(p, s):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, 'w', encoding='utf-8').write(s)
-slugs = dict(G=G, O=O, M=M, P=P, T=T, C=C, S=S, PR=PR, GA=GA, TE=TE, F=F, A=A, CO=CO, R=R, PV=PV, PL=PL, RULES=RULES, RULES_ROOM=RULES_ROOM)
+slugs = dict(G=G, O=O, M=M, P=P, T=T, C=C, S=S, PR=PR, GA=GA, TE=TE, F=F, A=A, CO=CO, R=R, PV=PV, PL=PL, LC=LC, RULES=RULES, RULES_ROOM=RULES_ROOM)
 def fill(s): return re.sub(r'\{(' + '|'.join(sorted(slugs, key=len, reverse=True)) + r')\}', lambda m: slugs[m.group(1)], s)
 plain = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s))
 home = read('index.html')
@@ -33,7 +33,7 @@ def foot(b, cls=''):
  <div><strong>Talk to us</strong><a href="tel:0863644077">086 364 4077</a><a href="mailto:bluemountaingardenrooms123@gmail.com">bluemountaingardenrooms123<wbr>@gmail.com</a></div>
  <div><strong>Find us</strong>Marina Commercial Park<br>Centre Park Road, Cork<br>T12 X4YW</div>
  <div><strong>What we build</strong>{li(G, O, M, P, T, C)}</div>
- <div><strong>More</strong>{li(PR, PL, GA, TE, F, S, A, CO, PV)}</div>
+ <div><strong>More</strong>{li(PR, PL, LC, GA, TE, F, S, A, CO, PV)}</div>
 </div></footer>'''
     return (f'<footer class="{cls}"><div>' if cls else '<footer><div class="wrap">') + inner
 
