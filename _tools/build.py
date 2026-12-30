@@ -10,7 +10,7 @@ from pages import *
 DOMAIN = 'https://bluemountaingardenrooms.ie/'
 GITHUB = 'https://aoc238.github.io/bluemountaingardenrooms/'
 ONLINE = DOMAIN
-VER = '3'
+VER = '4'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 read = lambda p: open(p, encoding='utf-8').read()
 def write(p, s):
@@ -37,6 +37,10 @@ def foot(b, cls=''):
 </div></footer>'''
     return (f'<footer class="{cls}"><div>' if cls else '<footer><div class="wrap">') + inner
 
+# Google Ads. Leave id empty and the site has no tracking and no cookie question. Fill it in from Google Ads, then build.
+# id looks like AW-123456789. The others are the conversion labels: quote request, contact message, tap on the phone number.
+ADS = dict(id='', quote='', message='', call='')
+ADS_DATE = '30 December 2026'
 BUSINESS = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': DOMAIN + '#business', 'name': 'Blue Mountain Garden Rooms', 'url': DOMAIN,
   'logo': ONLINE + 'img/icon-180.png', 'image': ONLINE + 'img/share.jpg', 'telephone': '+353863644077', 'email': 'bluemountaingardenrooms123@gmail.com',
   'address': {'@type': 'PostalAddress', 'streetAddress': 'Marina Commercial Park, Centre Park Road', 'addressLocality': 'Cork', 'postalCode': 'T12 X4YW', 'addressCountry': 'IE'},
@@ -68,13 +72,21 @@ home = re.sub(r'<footer>.*?</footer>', lambda m: foot(''), home, flags=re.S)
 home = re.sub(r'/\*menu\*/.*?/\*menu end\*/\n?', '', home, flags=re.S).replace('</style>', '/*menu*/' + MCSS + '.top .menu{margin-left:-14px}@media(max-width:820px){.top nav a.tel{margin-left:auto}.top .menu{margin:0 -12px 0 -20px}}/*menu end*/\n</style>', 1)
 home = re.sub(r'(<a class="btn q" href="#quote" data-quote>Free quote</a></nav>)(?:<details class="menu">.*?</details>)?', lambda m: m.group(1) + menu(''), home, count=1, flags=re.S)
 home = re.sub(r'(footer \.wrap\{[^}]*minmax\(min\()\d+px', r'\g<1>150px', home)
+def tracked(s, up):
+    s = re.sub(r'<script src="[^"]*ads\.js[^"]*"></script>\n', '', s)
+    return s.replace('</head>', f'<script src="{up}ads.js?v={VER}"></script>\n</head>', 1) if ADS['id'] else s
+if ADS['id']:
+    assert re.fullmatch(r'AW-\d+', ADS['id']) and ADS['quote'], 'Google Ads needs an id like AW-123456789 and a quote label'
+    write('ads.js', read('_tools/ads.js').replace('/*ADS*/{}', json.dumps(ADS)))
+elif os.path.exists('ads.js'): os.remove('ads.js')
+home = tracked(home, '')
 write('index.html', home)
 for d, img in (('designer', 'designer/s/cedar-left-m/p.jpg'), ('homes', 'homes/s/black-l1-yellow/p.jpg')):
     s = head(read(d + '/index.html'), d + '/', img)
     s = re.sub(r'<footer class="ft">.*?</footer>', lambda m: foot('../', 'ft'), s, flags=re.S)
     s = re.sub(r'(\.ft>div\{[^}]*minmax\(min\()\d+px', r'\g<1>150px', s)
     s = s.replace('@media(max-width:600px){footer>div{grid-template-columns:1fr 1fr!important}footer>div>div:nth-child(-n+3){grid-column:1/-1}}', '').replace('</style>', '@media(max-width:600px){footer>div{grid-template-columns:1fr 1fr!important}footer>div>div:nth-child(-n+3){grid-column:1/-1}}</style>', 1)
-    write(d + '/index.html', s)
+    write(d + '/index.html', tracked(s, '../'))
     for v in sorted(os.listdir(d + '/s')):
         p = f'{d}/s/{v}/index.html'; q = read(p)
         q = re.sub(r'(og:url" content=")[^"]*', rf'\g<1>{ONLINE}{d}/s/{v}/', q); q = re.sub(r'(og:image" content=")[^"]*', rf'\g<1>{ONLINE}{d}/s/{v}/p.jpg', q)
@@ -174,7 +186,10 @@ def page(slug, p):
 '''
 for slug, p in PAGES.items():
     out = page(slug, p); left = re.findall(r'\{[A-Z]{1,5}\}', out); assert not left, (slug, left)
-    write(f'{slug}/index.html', out)
+    if slug == PV:
+        out = out.replace('<!--ads-->', '''<h2 id="ads">Google Ads cookies</h2><p>If you come to this website from one of our Google ads, we ask if we can use a cookie. If you say yes, we use Google Ads cookies to see whether one of our ads led to a quote request, a message or a call. Google receives details such as your IP address, the page you’re on and which ad you clicked. We don’t send Google your name, phone number, email or anything you type, and we’ve turned off personalised ads.</p><p>The cookies last up to 90 days. If you say no, nothing is loaded from Google Ads. We remember your answer in your browser for about six months, then ask again. You can change it any time with “Cookie choice” at the bottom of the page.</p>''' if ADS['id'] else '<p>This website doesn’t use advertising or analytics cookies.</p>')
+        if ADS['id']: out = re.sub(r'Last updated [^<]*', 'Last updated ' + ADS_DATE, out)
+    write(f'{slug}/index.html', tracked(out, '../'))
 
 # ---- redirects, for GitHub (small forwarding pages) and for hosts that read _redirects
 for old, new in REDIRECTS.items():
