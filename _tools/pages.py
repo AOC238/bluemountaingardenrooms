@@ -15,8 +15,10 @@ A = 'about-blue-mountain-garden-rooms-cork'
 CO = 'contact-blue-mountain-garden-rooms'
 R = 'garden-room-review-blue-mountain'
 PV = 'privacy-policy'
+PL = 'garden-room-planning-permission-cork'
 
 SIZE = 'Garden home, 32 to 45 m²'
+RULES_ROOM = 'https://www.irishstatutebook.ie/eli/2026/si/338/made/en/print'
 RULES = 'https://www.irishstatutebook.ie/eli/2026/si/340/made/en/print'
 
 REVIEWS = [
@@ -76,7 +78,7 @@ G: dict(nav='Garden rooms', title='Insulated Garden Rooms Cork | Blue Mountain',
     ('html', '<p class="more"><a href="../{PR}/">See the full specification and what a garden room costs</a></p>'),
     ('say', 1, 'It was the most stress-free building project that I have ever been involved in.'),
     ('faq', 'Before you decide', [
-      ('Do I need planning permission for a garden room?', 'Usually not up to 30 m², counting your other sheds, if it sits behind the front of the house, a flat roof is no higher than 3 metres and at least 25 m² of private garden is left open. It can’t be lived or slept in. <a href="../#planning">See the rules</a>.'),
+      ('Do I need planning permission for a garden room?', 'Usually not up to 30 m², counting your other sheds, if it sits behind the front of the house, a flat roof is no higher than 3 metres and at least 25 m² of private garden is left open. It can’t be lived or slept in. <a href="../{PL}/">See the rules</a>.'),
       ('What sizes can I have?', 'Any size up to 30 m² for a garden room. Bigger than that, look at our <a href="../{M}/">modular homes</a>.'),
       ('How long does it take?', 'Usually two to three weeks on site once the ground is ready.'),
       ('Where do you build?', 'Cork city and county, and the wider Munster region.')])]),
@@ -97,7 +99,7 @@ O: dict(nav='Garden offices', title='Garden Offices Cork | Insulated Home Office
     ('say', 2, 'Conor and his team were excellent to deal with and delivered exactly what I needed.'),
     ('faq', 'Garden office questions', [
       ('How big should a garden office be?', 'One of our customers in Wilton has a 4 × 3.5 metre office. That’s a comfortable size for one person with a desk and storage. You can try different sizes in the <a href="../designer/">designer</a>.'),
-      ('Do I need planning permission for a garden office?', 'Usually not up to 30 m², if your garden meets the conditions. If clients or staff will be coming and going, tell us, because business use can change the answer. <a href="../#planning">See the rules</a>.'),
+      ('Do I need planning permission for a garden office?', 'Usually not up to 30 m², if your garden meets the conditions. If clients or staff will be coming and going, tell us, because business use can change the answer. <a href="../{PL}/">See the rules</a>.'),
       ('Will it be warm enough in winter?', 'Yes. It’s insulated all round, has A-rated glazing and comes with a heater.'),
       ('What does it cost?', 'Finished rooms start at €25,250 including VAT. <a href="../{PR}/">See what’s included</a>, then ask us for a price for yours.')])]),
 
@@ -112,7 +114,7 @@ M: dict(nav='Modular homes', title='Modular Homes Cork | Garden Homes to 45 m² 
       ('Straight home', 'One bedroom in a simple, compact plan that suits one person or a couple.'),
       ('Two bedroom home', 'Long and narrow, with a bedroom at each end and the living space in the middle.')]),
     ('home', 'black-s2-yellow', 'Computer illustration from our modular home designer'),
-    ('split', 'Do you need planning permission?', '<p>Since 27 July 2026, a home of 32 to 45 m² in your own back garden can be exempt. It has to be used along with the main house, which you own and live in. It can’t be sold separately or let short term, and it must meet building regulations.</p><p>There are other conditions, and you have to notify the council at least 14 days before work starts. A home on its own site normally needs permission. <a href="../#planning">Read the main conditions</a> or <a href="{RULES}" target="_blank" rel="noopener">the official rules</a>.</p>'),
+    ('split', 'Do you need planning permission?', '<p>Since 27 July 2026, a home of 32 to 45 m² in your own back garden can be exempt. It has to be used along with the main house, which you own and live in. It can’t be sold separately or let short term, and it must meet building regulations.</p><p>There are other conditions, and you have to notify the council at least 14 days before work starts. A home on its own site normally needs permission. <a href="../{PL}/">Read the main conditions</a> or <a href="{RULES}" target="_blank" rel="noopener">the official rules</a>.</p>'),
     ('rows', 'Why build this way', '', [
       ('Less time on site', 'Most of the work is done before anything reaches your garden.'),
       ('Fewer surprises', 'The design and price are agreed before we start making it.'),
@@ -146,7 +148,7 @@ P: dict(nav='Prefab homes', title='Prefab Homes Cork | Insulated Timber Prefabs 
       ('Is a prefab home a permanent home?', 'Yes. It’s built to last and has to meet the same building regulations as any other home.'),
       ('How long will the outside last?', 'Our cedar cladding is expected to last up to 40 years.'),
       ('Can I choose the layout?', 'Yes. Start with one of three layouts in the <a href="../homes/">designer</a>, then change the size, windows, kitchen and finishes.'),
-      ('Do I need planning permission?', 'A home of 32 to 45 m² in your own back garden can be exempt if it meets the conditions. Most others need permission. <a href="../#planning">See the conditions</a>.')])]),
+      ('Do I need planning permission?', 'A home of 32 to 45 m² in your own back garden can be exempt if it meets the conditions. Most others need permission. <a href="../{PL}/">See the conditions</a>.')])]),
 
 T: dict(nav='Tiny homes', title='Tiny Homes Cork, Ireland | Small Timber Homes | Blue Mountain', short='Tiny homes',
   desc='Tiny homes built in Cork with a kitchen, shower room and bedroom. See the layouts, the planning rules for Ireland and how to get a free quote.',
@@ -160,7 +162,7 @@ T: dict(nav='Tiny homes', title='Tiny Homes Cork, Ireland | Small Timber Homes |
       ('Less upkeep', 'A small home is quick to clean and simple to look after.'),
       ('Downsizing', 'Keep your garden and your neighbours, with fewer rooms to mind.')]),
     ('home', 'black-l1-yellow', 'Computer illustration from our modular home designer'),
-    ('split', 'The size that matters: 32 m²', '<p>Under the 2026 rules, a home in your back garden can be exempt from planning permission if it’s between 32 and 45 m² and meets the other conditions. A smaller one to live in doesn’t fit that exemption, so going a little bigger can be the simpler route.</p><p>Holiday homes and homes on their own site are a different matter and normally need permission. <a href="../#planning">See the main conditions</a>.</p>'),
+    ('split', 'The size that matters: 32 m²', '<p>Under the 2026 rules, a home in your back garden can be exempt from planning permission if it’s between 32 and 45 m² and meets the other conditions. A smaller one to live in doesn’t fit that exemption, so going a little bigger can be the simpler route.</p><p>Holiday homes and homes on their own site are a different matter and normally need permission. <a href="../{PL}/">See the main conditions</a>.</p>'),
     ('faq', 'Tiny home questions', [
       ('Can I live in a tiny home in Ireland?', 'Yes, if it meets building regulations and either has planning permission or meets the conditions for the exemption.'),
       ('Can I use one for Airbnb?', 'Not under the garden home exemption, which rules out short-term letting. Ask your council before you plan a holiday let.'),
@@ -251,7 +253,7 @@ F: dict(nav='Questions', title='Garden Rooms Cork FAQ | Planning, Cost and Build
   h1='Garden rooms in Cork: your questions answered', lead='If yours isn’t here, ring us on <a href="tel:0863644077">086 364 4077</a>.', plain=True, cta2=('designer/', 'Design your garden room'), schema='faq',
   blocks=[
     ('faq', 'Planning', [
-      ('Do I need planning permission for a garden room in Cork?', 'Usually not up to 30 m², as long as your sheds and garden rooms add up to 30 m² or less, it’s behind the front of the house, 25 m² of private garden is left open and a flat roof is no higher than 3 metres. It can’t be lived or slept in. <a href="../#planning">See the full summary</a>.'),
+      ('Do I need planning permission for a garden room in Cork?', 'Usually not up to 30 m², as long as your sheds and garden rooms add up to 30 m² or less, it’s behind the front of the house, 25 m² of private garden is left open and a flat roof is no higher than 3 metres. It can’t be lived or slept in. <a href="../{PL}/">See the full summary</a>.'),
       ('Can someone live in a garden room?', 'No. For that you need a garden home. One of 32 to 45 m² in your own back garden can be exempt from planning permission if it meets the conditions. <a href="../{M}/">See modular homes</a>.'),
       ('When did the rules change?', 'On 27 July 2026. Older advice online often gives 25 m² as the limit for a garden room.'),
       ('Who can confirm it for my house?', 'Your local authority’s planning office. We’ll go through the conditions with you first, so you know what to ask.')]),
@@ -270,6 +272,19 @@ F: dict(nav='Questions', title='Garden Rooms Cork FAQ | Planning, Cost and Build
       ('How green is it?', 'A 12 m² room stores more carbon in its materials than is released in making them. <a href="../{S}/">See the figures</a>.')]),
     ('faq', 'Where we work', [
       ('Which areas do you cover?', 'Cork city, Douglas, Ballincollig, Carrigaline, Kinsale, Midleton, Mallow, Clonakilty, Bantry and the wider Munster region.')])]),
+
+PL: dict(nav='Planning permission', title='Garden Room Planning Permission Ireland: 2026 Rules | Blue Mountain', short='Planning permission',
+  desc='Do you need planning permission for a garden room in Ireland? The rules since 27 July 2026, how to check your garden, and who to ask in Cork.',
+  h1='Do you need planning permission for a garden room?', lead='Usually not, up to 30 m². The rules changed on 27 July 2026. Here they are in plain English, with how to get an answer in writing in Cork.',
+  plain=True, cta2=('designer/', 'Design your garden room'),
+  blocks=[
+    ('html', '<section class="wrap sec"><h2>The rules at a glance</h2><div class="tb fit"><table><thead><tr><td></td><th scope="col">Garden room</th><th scope="col">Garden home</th></tr></thead><tbody><tr><th scope="row">What it’s for</th><td>An office, studio, gym or games room. Not for living in</td><td>A small home, used along with the main house</td></tr><tr><th scope="row">Size without permission</th><td>Up to 30 m², with your other sheds and garden rooms counted in</td><td>32 to 45 m² of floor space inside</td></tr><tr><th scope="row">Where it goes</th><td>Behind the front wall of the house</td><td>In the back garden, at least 0.6 m from the boundary</td></tr><tr><th scope="row">Height</th><td>3 m, or 4 m with a tiled or slated pitched roof</td><td>3 m, or 4 m with a tiled or slated pitched roof</td></tr><tr><th scope="row">Garden left open</th><td>At least 25 m², private, behind or beside the house</td><td>At least 25 m², private</td></tr><tr><th scope="row">Telling the council</th><td>No notice needed if it meets every condition</td><td>Written notice at least 14 days before work starts</td></tr><tr><th scope="row">Time limit</th><td>None</td><td>Started and finished by 31 December 2030</td></tr></tbody></table></div></section>'),
+    ('rows', 'Check your own garden', 'For a garden room, you need a yes to all of these. Then confirm your own case with your council before you build.', [('Is it behind the front of the house?', 'It can go behind or beside the house, but not in front of it. If it’s beside the house, the outside finish has to match.'), ('Is the total 30 m² or less?', 'Measure the sheds, garage or garden room you already have and add the new one. A 10 m² shed leaves you 20 m².'), ('Will 25 m² of garden be left?', 'That’s private open space behind or beside the house, about 5 by 5 metres.'), ('Is it low enough?', 'A flat roof can be up to 3 metres high.'), ('Is it for everyday use of the house?', 'Working, painting, exercise and music are the usual ones. Nobody can live or sleep in it.')]),
+    ('split', 'If the answer to one is no', '<p>It doesn’t always mean a planning application. A smaller room, a different spot or taking down an old shed can be enough. We’ll look at that with you when we visit.</p><p>If it still doesn’t fit, you’ll need planning permission before any work starts. Protected houses, conservation areas and conditions on an older permission can also change the answer, so ask the council first if any of those might apply to you.</p>'),
+    ('rows', 'Get it in writing in Cork', 'You don’t have to ask, but a written answer is handy if you ever sell the house. Both Cork councils currently charge €80.', [('Cork city', 'Ask <a href="https://www.corkcity.ie/en/council-services/services/planning/planning-application-process/exempted-development/" target="_blank" rel="noopener">Cork City Council</a> for a declaration on exempted development. Its page has the current forms.'), ('Cork county', 'Ask <a href="https://www.corkcoco.ie/en/resident/planning-and-development/exempted-development-applications-and-decisions" target="_blank" rel="noopener">Cork County Council</a> for a Section 10 declaration. Older guides call this a Section 5.'), ('What to send', 'The form, the fee, a description of what you want to build, and a site plan and drawings.')]),
+    ('split', 'If you want someone to live in it', '<p>A garden room can’t be a bedroom or a granny flat. For that you need a garden home, which has its own exemption and more conditions.</p><p>The main house has to be the owner’s main home. The garden home shares its water, waste and power connections, can’t be sold separately, can’t be used for short-term letting, and must meet building regulations, including fire safety.</p><p><a href="../{M}/">See our modular homes</a></p>'),
+    ('faq', 'Planning questions', [('Is the limit 25 m² or 30 m²?', '30 m². It was 25 m² until 27 July 2026, and many websites still show the old figure.'), ('Can I work from a garden room?', 'Yes, a home office for yourself is one of the most common uses. If clients or staff will be coming and going, ask your council first, because business use can change the answer.'), ('Do my sheds count towards the 45 m² for a garden home?', 'The Department of Housing’s note of November 2026 says only an earlier garden home counts, not other sheds. Some guides still say otherwise, so ask your council to confirm it. You still need 25 m² of private garden left open once everything is counted.'), ('Can I put a garden room in front of my house?', 'Not without planning permission.'), ('Will you check it for me?', 'We’ll go through the conditions with you when we visit, at no charge. Your council has the final say.')]),
+    ('split', 'Where this comes from', '<p>The official rules for <a href="{RULES_ROOM}" target="_blank" rel="noopener">garden rooms (S.I. 338 of 2026)</a> and <a href="{RULES}" target="_blank" rel="noopener">garden homes (S.I. 340 of 2026)</a>, and the Department of Housing’s <a href="https://assets.gov.ie/static/documents/e1856a9a/PLR_05-2026_SI_340_of_2026_Class_3A_-_Detached_house_in_the_rear_garden_of_a_principal_house.pdf" target="_blank" rel="noopener">note on garden homes, 6 November 2026</a>. This is a summary, not legal advice, and other conditions apply. Please confirm your own case with your council before you build.</p><p>Last checked 30 December 2026.</p>')]),
 
 A: dict(nav='About', title='About Blue Mountain Garden Rooms | Garden Room Builders in Cork', short='About us',
   desc='Blue Mountain designs, makes and installs timber garden rooms and modular homes from its base at Marina Commercial Park in Cork.',
