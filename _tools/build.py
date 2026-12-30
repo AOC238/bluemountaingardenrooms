@@ -10,20 +10,20 @@ from pages import *
 DOMAIN = 'https://bluemountaingardenrooms.ie/'
 GITHUB = 'https://aoc238.github.io/bluemountaingardenrooms/'
 ONLINE = DOMAIN
-VER = '2'
+VER = '3'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 read = lambda p: open(p, encoding='utf-8').read()
 def write(p, s):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, 'w', encoding='utf-8').write(s)
-slugs = dict(G=G, O=O, M=M, P=P, T=T, C=C, S=S, PR=PR, GA=GA, TE=TE, F=F, A=A, CO=CO, R=R, PV=PV, PL=PL, LC=LC, RULES=RULES, RULES_ROOM=RULES_ROOM)
+slugs = dict(G=G, O=O, M=M, P=P, T=T, C=C, S=S, PR=PR, GA=GA, TE=TE, F=F, A=A, CO=CO, R=R, PV=PV, PL=PL, LC=LC, PJ=PJ, PA=PA, PB=PB, PC=PC, PD=PD, PE=PE, PF=PF, RULES=RULES, RULES_ROOM=RULES_ROOM)
 def fill(s): return re.sub(r'\{(' + '|'.join(sorted(slugs, key=len, reverse=True)) + r')\}', lambda m: slugs[m.group(1)], s)
 plain = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s))
 home = read('index.html')
 
 # ---- menu and footer, shared by every page
 def menu(b):
-    top = [G, O, M, PR, PL, GA, TE, A, F, CO]
+    top = [G, O, M, PJ, PR, PL, GA, TE, A, F, CO]
     return f'<details class="menu"><summary aria-label="Menu"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22"/></svg></summary><nav aria-label="All pages"><a href="{b}designer/">Design a garden room</a><a href="{b}homes/">Design a modular home</a>' + ''.join(f'<a href="{b}{s}/">{PAGES[s]["short"]}</a>' for s in top) + '</nav></details>'
 def foot(b, cls=''):
     li = lambda *k: ''.join(f'<a href="{b}{s}/">{PAGES[s]["short"]}</a>' for s in k)
@@ -33,7 +33,7 @@ def foot(b, cls=''):
  <div><strong>Talk to us</strong><a href="tel:0863644077">086 364 4077</a><a href="mailto:bluemountaingardenrooms123@gmail.com">bluemountaingardenrooms123<wbr>@gmail.com</a></div>
  <div><strong>Find us</strong>Marina Commercial Park<br>Centre Park Road, Cork<br>T12 X4YW</div>
  <div><strong>What we build</strong>{li(G, O, M, P, T, C)}</div>
- <div><strong>More</strong>{li(PR, PL, LC, GA, TE, F, S, A, CO, PV)}</div>
+ <div><strong>More</strong>{li(PJ, PR, PL, LC, GA, TE, F, S, A, CO, PV)}</div>
 </div></footer>'''
     return (f'<footer class="{cls}"><div>' if cls else '<footer><div class="wrap">') + inner
 
@@ -116,6 +116,7 @@ def block(b, page):
         who, text = REVIEWS[v[0]]; assert v[1].rstrip('.').lower() in ' '.join(text).lower(), v[1]
         return f'<section class="tint"><figure class="wrap sec big"><blockquote>“{v[1][0].upper() + v[1][1:]}”</blockquote><figcaption>{who}. <a href="../{TE}/">Read more reviews</a></figcaption></figure></section>'
     if k == 'faq': return f'<section class="faq wrap sec"><div><h2>{v[0]}</h2></div><div>' + ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{fill(a)}</p></details>' for i, (q, a) in enumerate(v[1])) + '</div></section>'
+    if k == 'projects': return '<section class="wrap sec proj">' + ''.join(f'<a href="../{s}/">{photo(q["img"], "(max-width:820px) 100vw, 50vw", i < 2)}<h2>{q["short"]}</h2><p>{q["card"]}</p></a>' for i, (s, q) in enumerate((s, q) for s, q in PAGES.items() if q.get('parent'))) + '</section>'
     if k == 'gallery':
         return '<section class="wrap sec gal">' + ''.join(f'<button type="button" data-big="../img/w/{n}-1400.webp">{photo(n, "(max-width:820px) 100vw, 50vw", i < 2)}</button>' for i, n in enumerate(('roof', 'games', 'room', 'studio', 'office', 'store', 'trestle', 'bifold', 'stones', 'fields', 'dusk', 'extension'))) + '</section><dialog id="big" aria-label="Photo"><img alt=""><div><span></span><button type="button">Close</button></div><a class="btn q" style="width:100%;margin-top:12px" href="#quote" data-quote>Quote me for one like this</a></dialog>'
     if k == 'reviews': return '<section class="wrap sec revs">' + ''.join('<figure><blockquote>' + ''.join(f'<p>{x}</p>' for x in t) + f'</blockquote><figcaption>{w}</figcaption></figure>' for w, t in REVIEWS) + '</section>'
@@ -125,15 +126,15 @@ def block(b, page):
 <div class="box card"><h2>Your review</h2><form id="mf" data-kind="Review" novalidate>{field("f-name", "Your name", 'autocomplete="name" required')}{field("f-email", "Email<small>So we can thank you. We won’t publish it.</small>", 'type="email" autocomplete="email" required')}{field("f-area", "Town or area", 'autocomplete="address-level2"')}{field("f-text", "Your review", 'maxlength="2500" required', "t")}<label class="tick"><input type="checkbox" id="f-ok"><span>You can publish this on your website with my first name and area.</span></label>{trap}<button class="btn q">Send review</button><p class="fine"><a href="../{PV}/">Privacy policy</a></p></form><div id="mfd" hidden tabindex="-1"></div></div></section>'''
     raise KeyError(k)
 
-NAV = [G, O, M, PR, GA, A]
+NAV = [G, O, M, PJ, PR, A]
 def page(slug, p):
     att = ''.join(f' data-{k}="{html.escape(p[k])}"' for k in ('use', 'size') if k in p)
     quote = f'<a class="btn q" href="#quote" data-quote{att}>Get my free quote</a>'
     c2 = p.get('cta2'); second = f'<a class="btn line" href="../{fill(c2[0])}">{c2[1]}</a>' if c2 else ''
     pic = photo(p['img'], '(max-width:820px) 100vw, 55vw', True) if 'img' in p else homeimg(p['home'], True) if 'home' in p else ''
     cta = '' if p.get('nolead') else f'<div class="go">{quote}{second}</div>'
-    img = 'img/share.jpg' if 'home' not in p else f'homes/s/{p["home"]}/p.jpg'
-    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN}, {'@type': 'ListItem', 'position': 2, 'name': p['short'], 'item': f'{DOMAIN}{slug}/'}]}
+    img = f'img/{p["img"]}.jpg' if p.get('parent') else 'img/share.jpg' if 'home' not in p else f'homes/s/{p["home"]}/p.jpg'
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN}, *([{'@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': f'{DOMAIN}{PJ}/'}] if p.get('parent') else []), {'@type': 'ListItem', 'position': 3 if p.get('parent') else 2, 'name': p['short'], 'item': f'{DOMAIN}{slug}/'}]}
     data = ld(crumbs)
     if p.get('schema') == 'faq': data += ld({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(fill(a))}} for b in p['blocks'] if b[0] == 'faq' for q, a in b[2]]})
     if slug == CO: data += ld(BUSINESS)
@@ -148,7 +149,7 @@ def page(slug, p):
 <title>{html.escape(p["title"])}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{html.escape(p["desc"])}">
-{og(p["title"], p["desc"], slug + "/", img)}<link rel="icon" href="../img/icon-32.png" sizes="32x32" type="image/png">
+{og(p["title"], p["desc"], slug + "/", img, *(dims(img) if p.get("parent") else ()))}<link rel="icon" href="../img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preload" href="../fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -158,7 +159,7 @@ def page(slug, p):
 <a class="skip" href="#main">Skip to the page</a>
 <header class="ph1{" plain" if p.get("plain") else ""}" id="top">
  <div class="top wrap"><a href="../"><img src="../img/logo-white.svg" width="98" height="61" alt="Blue Mountain Garden Rooms, home page"></a><nav aria-label="Main">{"".join(f'<a href="../{s}/"{here(s)}>{PAGES[s]["nav"]}</a>' for s in NAV)}</nav><a class="tel" href="tel:0863644077">086 364 4077</a><a class="btn q" href="#quote" data-quote{att}>Free quote</a>{menu("../")}</div>
- <div class="wrap hero2"><div><p class="crumb"><a href="../">Home</a> / {p["short"]}</p><h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p>{cta}</div>{f"<figure>{pic}</figure>" if pic else ""}</div>
+ <div class="wrap hero2"><div><p class="crumb"><a href="../">Home</a> / {f'<a href="../{PJ}/">Projects</a> / ' if p.get("parent") else ""}{p["short"]}</p><h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p>{cta}</div>{f"<figure>{pic}</figure>" if pic else ""}</div>
 </header>
 <main id="main">
 {chr(10).join(block(b, p) for b in p["blocks"])}
