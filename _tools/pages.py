@@ -18,6 +18,7 @@ PV = 'privacy-policy'
 PL = 'garden-room-planning-permission-cork'
 LC = 'log-cabins-ireland'
 PJ = 'garden-room-projects-cork'
+AR = 'garden-rooms-cork-areas'
 PA = 'cedar-garden-office-corner-glass'
 PB = 'cedar-garden-room-living-roof'
 PC = 'black-timber-garden-studio'
@@ -261,7 +262,7 @@ PJ: {'nav': 'Projects',
       ('Music room', 'Somewhere to practise away from the house. Insulated walls help with sound, but they aren’t soundproof, so tell us if you play loud.'),
       ('Hangout space', 'A sofa, a screen and a door to close, for teenagers or for friends at the weekend.'),
       ('Playroom', 'Room for toys and playdates, with glass facing the house so you can keep an eye on things.')]),
-    ('split', 'Where we build', '<p>We’re based in Cork city and build across the county, including Douglas, Ballincollig, Carrigaline, Ringaskiddy, Kinsale, Midleton, Mallow, Clonakilty and Bantry.</p><p>Not on the list? Ring us on <a href="tel:0863644077">086 364 4077</a> and ask.</p>'),
+    ('split', 'Where we build', '<p>We’re based in Cork city and build across the county, including Douglas, Ballincollig, Carrigaline, Ringaskiddy, Kinsale, Midleton, Mallow, Clonakilty and Bantry.</p><p><a href="../{AR}/">See all the areas we cover</a>. Not on the list? Ring us on <a href="tel:0863644077">086 364 4077</a> and ask.</p>'),
             ('rows',
              'What other customers had built',
              'From their reviews. These are separate from the photos above.',
@@ -307,7 +308,7 @@ PA: {'nav': 'Cedar garden office',
               ('Power and light', 'Four double sockets, four lights inside, three outside and a fuse board.'),
               ('Base', 'Galvanised steel piles, so there’s no concrete to pour.'),
               ('Your part', 'Paint the inside walls. We finish everything else. <a href="../{PR}/">See the full specification</a>.')]),
-            ('html', '<p class="more"><a href="../{PJ}/">See all our projects</a></p>')]},
+            ('html', '<p class="more">We can build one like this in Douglas, Carrigaline, Ringaskiddy, Kinsale, Midleton, Clonakilty and <a href="../{AR}/">across Cork</a>. <a href="../{PJ}/">See all our projects</a></p>')]},
 
 PB: {'nav': 'Cedar room with a living roof',
  'title': 'Garden Room with a Living Roof | Blue Mountain Projects',
@@ -345,7 +346,7 @@ PB: {'nav': 'Cedar room with a living roof',
               ('Power and light', 'Four double sockets, four lights inside, three outside and a fuse board.'),
               ('Base', 'Galvanised steel piles, so there’s no concrete to pour.'),
               ('Your part', 'Paint the inside walls. We finish everything else. <a href="../{PR}/">See the full specification</a>.')]),
-            ('html', '<p class="more"><a href="../{PJ}/">See all our projects</a></p>')]},
+            ('html', '<p class="more">We can build one like this in Douglas, Carrigaline, Ringaskiddy, Kinsale, Midleton, Clonakilty and <a href="../{AR}/">across Cork</a>. <a href="../{PJ}/">See all our projects</a></p>')]},
 
 PC: {'nav': 'Black timber studio',
  'title': 'Black Timber Garden Studio | Blue Mountain Projects',
@@ -382,7 +383,7 @@ PC: {'nav': 'Black timber studio',
               ('Power and light', 'Four double sockets, four lights inside, three outside and a fuse board.'),
               ('Base', 'Galvanised steel piles, so there’s no concrete to pour.'),
               ('Your part', 'Paint the inside walls. We finish everything else. <a href="../{PR}/">See the full specification</a>.')]),
-            ('html', '<p class="more"><a href="../{PJ}/">See all our projects</a></p>')]},
+            ('html', '<p class="more">We can build one like this in Douglas, Carrigaline, Ringaskiddy, Kinsale, Midleton, Clonakilty and <a href="../{AR}/">across Cork</a>. <a href="../{PJ}/">See all our projects</a></p>')]},
 
 PD: {'nav': 'Garden room with a store',
  'title': 'Garden Room with Storage | Blue Mountain Projects',
@@ -419,7 +420,7 @@ PD: {'nav': 'Garden room with a store',
               ('Power and light', 'Four double sockets, four lights inside, three outside and a fuse board.'),
               ('Base', 'Galvanised steel piles, so there’s no concrete to pour.'),
               ('Your part', 'Paint the inside walls. We finish everything else. <a href="../{PR}/">See the full specification</a>.')]),
-            ('html', '<p class="more"><a href="../{PJ}/">See all our projects</a></p>')]},
+            ('html', '<p class="more">We can build one like this in Douglas, Carrigaline, Ringaskiddy, Kinsale, Midleton, Clonakilty and <a href="../{AR}/">across Cork</a>. <a href="../{PJ}/">See all our projects</a></p>')]},
 
 PE: {'nav': 'Garden games room',
  'title': 'Garden Games Room in Black Timber | Blue Mountain Projects',
@@ -456,7 +457,7 @@ PE: {'nav': 'Garden games room',
               ('Power and light', 'Four double sockets, four lights inside, three outside and a fuse board.'),
               ('Base', 'Galvanised steel piles, so there’s no concrete to pour.'),
               ('Your part', 'Paint the inside walls. We finish everything else. <a href="../{PR}/">See the full specification</a>.')]),
-            ('html', '<p class="more"><a href="../{PJ}/">See all our projects</a></p>')]},
+            ('html', '<p class="more">We can build one like this in Douglas, Carrigaline, Ringaskiddy, Kinsale, Midleton, Clonakilty and <a href="../{AR}/">across Cork</a>. <a href="../{PJ}/">See all our projects</a></p>')]},
 
 PF: {'nav': 'Wide room, four glass doors',
  'title': 'Large Garden Room with Four Glass Doors | Blue Mountain Projects',
@@ -493,7 +494,31 @@ PF: {'nav': 'Wide room, four glass doors',
               ('Power and light', 'Four double sockets, four lights inside, three outside and a fuse board.'),
               ('Base', 'Galvanised steel piles, so there’s no concrete to pour.'),
               ('Your part', 'Paint the inside walls. We finish everything else. <a href="../{PR}/">See the full specification</a>.')]),
-            ('html', '<p class="more"><a href="../{PJ}/">See all our projects</a></p>')]},
+            ('html', '<p class="more">We can build one like this in Douglas, Carrigaline, Ringaskiddy, Kinsale, Midleton, Clonakilty and <a href="../{AR}/">across Cork</a>. <a href="../{PJ}/">See all our projects</a></p>')]},
+
+AR: dict(nav='Areas', title='Garden Rooms: Carrigaline, Douglas, Midleton and All Cork | Blue Mountain', short='Areas we cover',
+  desc='Garden rooms built in Cork city and county, including Douglas, Ballincollig, Carrigaline, Ringaskiddy, Kinsale, Midleton, Mallow and Clonakilty.',
+  h1='Garden rooms across Cork', lead='We make every room in our workshop in Cork city and install it in your garden. Find your area below.', plain=True, cta2=('{PJ}/', 'See rooms we’ve built'),
+  blocks=[
+    ('rows', 'Cork city and suburbs', 'Cork City Council looks after planning here.', [
+      ('Douglas', 'R in Douglas told us we “seemed to keep everything tidy and in order after a day working in the garden even a very muddy one”.'),
+      ('Blackrock', 'Peter in Blackrock called it “the most stress-free building project that I have ever been involved in”.'),
+      ('Wilton', 'We built a 4 by 3.5 metre home office here in September 2024. <a href="../{O}/">More about garden offices</a>.'),
+      ('Ballincollig', 'Our windows are made here by Classic Windows, so your room starts out as a local one.')]),
+    ('rows', 'Around the harbour and the coast', 'Cork County Council looks after planning here.', [
+      ('Carrigaline', 'A garden room is a way to get an office, gym or playroom without changing the house. <a href="../{G}/">See what we build</a>.'),
+      ('Ringaskiddy', 'If your garden is open to the wind off the harbour, tell us when we ring, so we can plan where the doors go.'),
+      ('Kinsale', 'On a sloping garden, we measure the levels when we survey, so you’ll know how many steps you’d need.'),
+      ('Clonakilty', 'Maeve in Clonakilty said we “arrived on time, and worked and installed our room efficiently and within the time frame”.'),
+      ('Bantry', 'The panels are made in Cork city, so most of the work is done before we make the trip west.')]),
+    ('rows', 'East and north Cork', 'Cork County Council looks after planning here too.', [
+      ('Midleton', 'F Mc in Midleton has an office and store in one building, and says it’s “warm and cozy”.'),
+      ('Mallow', 'Brian in Mallow got a “very high quality finish” on his outside room.')]),
+    ('split', 'Somewhere else in Cork or Munster?', '<p>Ring us on <a href="tel:0863644077">086 364 4077</a> and ask. The survey and quote are free, and there’s no obligation.</p>'),
+    ('faq', 'Local questions', [
+      ('Are the planning rules the same in the city and the county?', 'Yes, the size and height rules are national. What changes is which council you ask if you want it confirmed in writing. <a href="../{PL}/">See the rules and who to contact</a>.'),
+      ('How do you get the room into my garden?', 'We make it in panels off site, then put it together where it’s going. Tell us how wide your gate or side passage is.'),
+      ('How long will you be there?', 'Usually two to three weeks on site once the ground is ready.')])]),
 
 GA: dict(nav='Gallery', title='Garden Rooms Gallery | Photos of Rooms Built in Cork | Blue Mountain', short='Gallery',
   desc='Photos of finished garden rooms, offices, studios and extensions by Blue Mountain. See cedar and black timber rooms in real gardens.',

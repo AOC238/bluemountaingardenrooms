@@ -16,14 +16,14 @@ read = lambda p: open(p, encoding='utf-8').read()
 def write(p, s):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, 'w', encoding='utf-8').write(s)
-slugs = dict(G=G, O=O, M=M, P=P, T=T, C=C, S=S, PR=PR, GA=GA, TE=TE, F=F, A=A, CO=CO, R=R, PV=PV, PL=PL, LC=LC, PJ=PJ, PA=PA, PB=PB, PC=PC, PD=PD, PE=PE, PF=PF, RULES=RULES, RULES_ROOM=RULES_ROOM)
+slugs = dict(G=G, O=O, M=M, P=P, T=T, C=C, S=S, PR=PR, GA=GA, TE=TE, F=F, A=A, CO=CO, R=R, PV=PV, PL=PL, LC=LC, PJ=PJ, AR=AR, PA=PA, PB=PB, PC=PC, PD=PD, PE=PE, PF=PF, RULES=RULES, RULES_ROOM=RULES_ROOM)
 def fill(s): return re.sub(r'\{(' + '|'.join(sorted(slugs, key=len, reverse=True)) + r')\}', lambda m: slugs[m.group(1)], s)
 plain = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s))
 home = read('index.html')
 
 # ---- menu and footer, shared by every page
 def menu(b):
-    top = [G, O, M, PJ, PR, PL, GA, TE, A, F, CO]
+    top = [G, O, M, PJ, PR, PL, AR, GA, TE, A, F, CO]
     return f'<details class="menu"><summary aria-label="Menu"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22"/></svg></summary><nav aria-label="All pages"><a href="{b}designer/">Design a garden room</a><a href="{b}homes/">Design a modular home</a>' + ''.join(f'<a href="{b}{s}/">{PAGES[s]["short"]}</a>' for s in top) + '</nav></details>'
 def foot(b, cls=''):
     li = lambda *k: ''.join(f'<a href="{b}{s}/">{PAGES[s]["short"]}</a>' for s in k)
@@ -33,14 +33,14 @@ def foot(b, cls=''):
  <div><strong>Talk to us</strong><a href="tel:0863644077">086 364 4077</a><a href="mailto:bluemountaingardenrooms123@gmail.com">bluemountaingardenrooms123<wbr>@gmail.com</a></div>
  <div><strong>Find us</strong>Marina Commercial Park<br>Centre Park Road, Cork<br>T12 X4YW</div>
  <div><strong>What we build</strong>{li(G, O, M, P, T, C)}</div>
- <div><strong>More</strong>{li(PJ, PR, PL, LC, GA, TE, F, S, A, CO, PV)}</div>
+ <div><strong>More</strong>{li(PJ, AR, PR, PL, LC, GA, TE, F, S, A, CO, PV)}</div>
 </div></footer>'''
     return (f'<footer class="{cls}"><div>' if cls else '<footer><div class="wrap">') + inner
 
 BUSINESS = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': DOMAIN + '#business', 'name': 'Blue Mountain Garden Rooms', 'url': DOMAIN,
   'logo': ONLINE + 'img/icon-180.png', 'image': ONLINE + 'img/share.jpg', 'telephone': '+353863644077', 'email': 'bluemountaingardenrooms123@gmail.com',
   'address': {'@type': 'PostalAddress', 'streetAddress': 'Marina Commercial Park, Centre Park Road', 'addressLocality': 'Cork', 'postalCode': 'T12 X4YW', 'addressCountry': 'IE'},
-  'areaServed': [{'@type': 'AdministrativeArea', 'name': n} for n in ('County Cork', 'Munster')]}
+  'areaServed': [{'@type': 'AdministrativeArea', 'name': n} for n in ('County Cork', 'Munster')] + [{'@type': 'Place', 'name': n + ', Co. Cork'} for n in ('Douglas', 'Blackrock', 'Wilton', 'Ballincollig', 'Carrigaline', 'Ringaskiddy', 'Kinsale', 'Clonakilty', 'Bantry', 'Midleton', 'Mallow')]}
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 def og(title, desc, path, img, w=1200, h=630):
     e = html.escape
