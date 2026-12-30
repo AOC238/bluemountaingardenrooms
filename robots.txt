@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.bluemountaingardenrooms.ie/sitemap.xml
+Sitemap: https://bluemountaingardenrooms.ie/sitemap.xml

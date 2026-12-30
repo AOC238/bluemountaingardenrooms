@@ -7,9 +7,9 @@ import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pages import *
 
-DOMAIN = 'https://www.bluemountaingardenrooms.ie/'
+DOMAIN = 'https://bluemountaingardenrooms.ie/'
 GITHUB = 'https://aoc238.github.io/bluemountaingardenrooms/'
-ONLINE = GITHUB
+ONLINE = DOMAIN
 VER = '1'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 read = lambda p: open(p, encoding='utf-8').read()
