@@ -10,7 +10,7 @@ from pages import *
 DOMAIN = 'https://bluemountaingardenrooms.ie/'
 GITHUB = 'https://aoc238.github.io/bluemountaingardenrooms/'
 ONLINE = DOMAIN
-VER = '4'
+VER = '5'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 read = lambda p: open(p, encoding='utf-8').read()
 def write(p, s):
