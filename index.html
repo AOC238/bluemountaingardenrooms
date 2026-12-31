@@ -16,7 +16,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script defer src="choice.js?v=5"></script>
+<script defer src="choice.js?v=6"></script>
 <!-- end Google tag -->
 <title>Garden Rooms Cork | Insulated Timber Rooms and Homes | Blue Mountain</title>
 <link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
@@ -357,7 +357,7 @@ footer img{width:132px}footer a{display:block;padding:5px 0;overflow-wrap:anywhe
    <label>Your name<input id="q-name" autocomplete="name" required></label>
    <label>Phone<input id="q-phone" type="tel" autocomplete="tel" required></label>
    <label>Email<input id="q-email" type="email" autocomplete="email" required></label>
-   <label>Town or area<input id="q-area" autocomplete="address-level2"></label>
+   <label>Eircode<input id="q-area" autocomplete="postal-code" autocapitalize="characters" maxlength="10"></label>
    <label>Made a design? Paste it here<small>You can also send it from inside the designer. Press Get my free quote there and it comes with your request.</small><textarea id="q-design"></textarea></label>
    <label class="tick"><input type="checkbox" id="q-news"><span id="q-newst">Send me ideas, new projects and offers from Blue Mountain by email and text. I can stop at any time.</span></label>
    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="q-x2" tabindex="-1" autocomplete="off" readonly aria-label="Leave empty"></div>
@@ -410,7 +410,7 @@ $('on').onclick=()=>go(2);
 for(const k of['use','when'])$('o-'+k).addEventListener('click',e=>{if(e.target.tagName==='INPUT'&&e.detail)setTimeout(()=>go(k==='use'?1:3),160)});
 for(const k of['use','when'])$('o-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(k==='use'?1:3)}});
 $('qf').addEventListener('submit',async e=>{e.preventDefault();if(at<3)return;for(const i of['q-name','q-phone','q-email'])if(!$(i).reportValidity())return;
- const v=i=>$(i).value.trim(),m=["I'd like a free quote for a garden room.",'\n',got('use')&&'Use: '+got('use'),got('size')&&'Size: '+got('size'),got('wood')&&'Timber: '+got('wood'),got('when')&&'When: '+got('when'),'Name: '+v('q-name'),'Phone: '+v('q-phone'),'Email: '+v('q-email'),v('q-area')&&'Area: '+v('q-area'),'News and offers by email and text: '+($('q-news').checked?'yes':'no'),v('q-design')&&'\nMy design:\n'+v('q-design')].filter(Boolean).join('\n').replace(/\n{3,}/g,'\n\n');
+ const v=i=>$(i).value.trim(),m=["I'd like a free quote for a garden room.",'\n',got('use')&&'Use: '+got('use'),got('size')&&'Size: '+got('size'),got('wood')&&'Timber: '+got('wood'),got('when')&&'When: '+got('when'),'Name: '+v('q-name'),'Phone: '+v('q-phone'),'Email: '+v('q-email'),v('q-area')&&'Eircode: '+v('q-area'),'News and offers by email and text: '+($('q-news').checked?'yes':'no'),v('q-design')&&'\nMy design:\n'+v('q-design')].filter(Boolean).join('\n').replace(/\n{3,}/g,'\n\n');
  if(LEADS){const b=$('send'),news=$('q-news').checked;b.disabled=true;b.textContent='Sending';try{const x=await fetch(LEADS,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'website',name:v('q-name'),phone:v('q-phone'),email:v('q-email'),area:v('q-area'),use:got('use'),size:got('size'),timber:got('wood'),timing:got('when'),design:v('q-design'),news,news_text:news?$('q-newst').textContent:'',company:v('q-x2')}),signal:AbortSignal.timeout(30000)});if(!x.ok||!(await x.json()).ok)throw 0;document.dispatchEvent(new CustomEvent('bm-sent',{detail:'quote'}));$('sent').hidden=$('sentF').hidden=false;$('more').hidden=true;$('unsent').hidden=true;$('doneT').textContent='Thanks, we have your request';$('qf').reset();go(4);$('back').hidden=true;return}catch{}finally{b.disabled=false;b.textContent='Get my free quote'}}
  $('sent').hidden=$('sentF').hidden=true;$('more').hidden=false;$('unsent').hidden=false;$('doneT').textContent='Your request is ready. Send it to us now';
  $('msg').textContent=m;$('mail').href=`mailto:bluemountaingardenrooms123@gmail.com?subject=${encodeURIComponent('Free garden room quote')}&body=${encodeURIComponent(m)}`;go(4)});
