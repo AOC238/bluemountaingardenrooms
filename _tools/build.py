@@ -41,6 +41,22 @@ def foot(b, cls=''):
 # id looks like AW-123456789. The others are the conversion labels: quote request, contact message, tap on the phone number.
 ADS = dict(id='', quote='', message='', call='')
 ADS_DATE = '30 December 2026'
+# Google Tag Manager, exactly as Google gives it, straight after <head> on every page. It loads for every visitor.
+# Set GTM = '' and build to take it off. Don't use it together with ADS above, or enquiries could be counted twice.
+GTM = 'GTM-5GKJ4S89'
+assert not (GTM and ADS['id']), 'Use either GTM or ADS, not both'
+def tagged(s):
+    s = re.sub(r'<!-- Google tag -->.*?<!-- end Google tag -->\n?', '', s, flags=re.S)
+    code = f'''<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id={GTM}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
+<!-- end Google tag -->
+'''
+    return re.sub(r'<head>\n?', lambda m: '<head>\n' + code, s, count=1) if GTM else s
 BUSINESS = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': DOMAIN + '#business', 'name': 'Blue Mountain Garden Rooms', 'url': DOMAIN,
   'logo': ONLINE + 'img/icon-180.png', 'image': ONLINE + 'img/share.jpg', 'telephone': '+353863644077', 'email': 'bluemountaingardenrooms123@gmail.com',
   'address': {'@type': 'PostalAddress', 'streetAddress': 'Marina Commercial Park, Centre Park Road', 'addressLocality': 'Cork', 'postalCode': 'T12 X4YW', 'addressCountry': 'IE'},
@@ -80,13 +96,13 @@ if ADS['id']:
     write('ads.js', read('_tools/ads.js').replace('/*ADS*/{}', json.dumps(ADS)))
 elif os.path.exists('ads.js'): os.remove('ads.js')
 home = tracked(home, '')
-write('index.html', home)
+write('index.html', tagged(home))
 for d, img in (('designer', 'designer/s/cedar-left-m/p.jpg'), ('homes', 'homes/s/black-l1-yellow/p.jpg')):
     s = head(read(d + '/index.html'), d + '/', img)
     s = re.sub(r'<footer class="ft">.*?</footer>', lambda m: foot('../', 'ft'), s, flags=re.S)
     s = re.sub(r'(\.ft>div\{[^}]*minmax\(min\()\d+px', r'\g<1>150px', s)
     s = s.replace('@media(max-width:600px){footer>div{grid-template-columns:1fr 1fr!important}footer>div>div:nth-child(-n+3){grid-column:1/-1}}', '').replace('</style>', '@media(max-width:600px){footer>div{grid-template-columns:1fr 1fr!important}footer>div>div:nth-child(-n+3){grid-column:1/-1}}</style>', 1)
-    write(d + '/index.html', tracked(s, '../'))
+    write(d + '/index.html', tagged(tracked(s, '../')))
     for v in sorted(os.listdir(d + '/s')):
         p = f'{d}/s/{v}/index.html'; q = read(p)
         q = re.sub(r'(og:url" content=")[^"]*', rf'\g<1>{ONLINE}{d}/s/{v}/', q); q = re.sub(r'(og:image" content=")[^"]*', rf'\g<1>{ONLINE}{d}/s/{v}/p.jpg', q)
@@ -189,7 +205,7 @@ for slug, p in PAGES.items():
     if slug == PV:
         out = out.replace('<!--ads-->', '''<h2 id="ads">Google Ads cookies</h2><p>If you come to this website from one of our Google ads, we ask if we can use a cookie. If you say yes, we use Google Ads cookies to see whether one of our ads led to a quote request, a message or a call. Google receives details such as your IP address, the page you’re on and which ad you clicked. We don’t send Google your name, phone number, email or anything you type, and we’ve turned off personalised ads.</p><p>The cookies last up to 90 days. If you say no, nothing is loaded from Google Ads. We remember your answer in your browser for about six months, then ask again. You can change it any time with “Cookie choice” at the bottom of the page.</p>''' if ADS['id'] else '<p>This website doesn’t use advertising or analytics cookies.</p>')
         if ADS['id']: out = re.sub(r'Last updated [^<]*', 'Last updated ' + ADS_DATE, out)
-    write(f'{slug}/index.html', tracked(out, '../'))
+    write(f'{slug}/index.html', tagged(tracked(out, '../')))
 
 # ---- redirects, for GitHub (small forwarding pages) and for hosts that read _redirects
 for old, new in REDIRECTS.items():
@@ -199,10 +215,10 @@ write('_redirects', ''.join(f'/{o}/ /{n} 301\n/{o} /{n} 301\n' for o, n in REDIR
 urls = ['', 'designer/', 'homes/'] + [s + '/' for s in PAGES if s != R]
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}sitemap.xml\n')
-write('404.html', f'''<!DOCTYPE html>
+write('404.html', tagged(f'''<!DOCTYPE html>
 <html lang="en-IE"><head><meta charset="utf-8"><title>Page not found | Blue Mountain</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <script>document.write('<base href="'+(location.hostname.endsWith('github.io')?'/bluemountaingardenrooms/':'/')+'">')</script>
 <style>body{{margin:0;min-height:100vh;display:grid;place-content:center;background:#0F212D;color:#fff;font:19px/1.5 "Albert Sans",system-ui,sans-serif;padding:24px}}h1{{font-size:clamp(36px,7vw,60px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:28px 0 12px}}a{{color:#8AE3FF;display:block;padding:7px 0}}</style></head>
 <body><main><img src="img/logo-sky.svg" width="132" height="82" alt="Blue Mountain"><h1>We can’t find that page</h1><p>It may have moved. Try one of these:</p><a href="./">Home page</a><a href="{G}/">Garden rooms</a><a href="{M}/">Modular homes</a><a href="{PR}/">Prices</a><a href="{CO}/">Contact us</a></main></body></html>
-''')
+'''))
 print('Built', len(PAGES), 'pages,', len(REDIRECTS), 'redirects. Links point at', ONLINE)
