@@ -7,7 +7,7 @@ The website, garden room designer and modular home designer. Plain web files, so
 | `index.html`, `img/` | The main website |
 | `designer/` | The garden room designer, at `/designer/` |
 | `homes/` | The modular home designer, at `/homes/`. It uses the finishes and furniture in `designer/` |
-| `video/garden-room-walkthrough.mp4` | The build walkthrough (1 min 40 s), shown under "From first call to finished room" |
+| `video/garden-room-walkthrough.mp4` | The build walkthrough (1 min 13 s, with a voice-over; subtitles are in the `.vtt` file beside it), shown under "From first call to finished room" |
 
 ## See it on your own computer
 
